@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="รูป.style/LOGO-removebg-preview (3).png">
+
+  <title>LuadLaiPoon.com</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FONTS: หัวข้อหรู / เนื้อหาอ่านง่าย -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700;800;900&family=Noto+Serif+Thai:wght@600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0F2A44;
+      --navy-dark: #071827;
+      --gold: #B88A2E;
+      --cream: #F7F2E8;
+      --soft: #FBFAF7;
+      --text: #172033;
+      --muted: #667085;
+      --line: rgba(15,42,68,.13);
+      --green: #06C755;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Noto Sans Thai", sans-serif;
+      color: var(--text);
+      background: var(--soft);
+      overflow-x: hidden;
+    }
+
+    h1, h2, .serif {
+      font-family: "Playfair Display", "Noto Serif Thai", serif;
+      letter-spacing: -0.035em;
+    }
+
+    p, a, button, li, input, textarea, select {
+      font-family: "Inter", "Noto Sans Thai", sans-serif;
+    }
+
+    .container-x {
+      width: min(1800px, calc(100% - 8px));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 110px 0;
+      position: relative;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-weight: 900;
+      letter-spacing: .22em;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 14px 26px;
+      background: var(--gold);
+      color: #fff;
+      font-weight: 900;
+      text-decoration: none;
+      transition: .25s ease;
+      border: 0;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: #9F7625;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 13px 25px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.75);
+      color: var(--navy);
+      font-weight: 900;
+      text-decoration: none;
+      transition: .25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      color: var(--gold);
+    }
+
+    .btn-line {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 13px 24px;
+      background: var(--green);
+      color: #fff;
+      font-weight: 900;
+      text-decoration: none;
+      transition: .25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-line:hover {
+      transform: translateY(-2px);
+      filter: brightness(.96);
+    }
+
+    .card {
+      background: rgba(255,255,255,.78);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: 0 24px 70px rgba(15,42,68,.08);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav-link {
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 13px;
+      text-decoration: none;
+      transition: .25s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--gold);
+    }
+
+    .lang-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--navy);
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    /* เอฟเฟคเลื่อนแบบเว็บเก่า */
+    .reveal,
+    .reveal-left,
+    .reveal-right {
+      opacity: 0;
+      transition: .85s ease;
+    }
+
+    .reveal {
+      transform: translateY(34px);
+    }
+
+    .reveal-left {
+      transform: translateX(-42px);
+    }
+
+    .reveal-right {
+      transform: translateX(42px);
+    }
+
+    .reveal.show,
+    .reveal-left.show,
+    .reveal-right.show {
+      opacity: 1;
+      transform: translate(0,0);
+    }
+
+    .float-soft {
+      animation: floatSoft 5.5s ease-in-out infinite;
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--gold);
+      z-index: 99999;
+    }
+
+    @media (max-width: 1180px) {
+      .desktop-nav {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        padding: 78px 0;
+      }
+    }
+
+    .desktop-nav {
+  gap: 16px !important;
+}
+
+.desktop-nav .nav-link {
+  font-size: 15px !important;
+  font-weight: 900 !important;
+}
+
+
+.desktop-nav {
+  column-gap: 32px !important;
+  gap: 32px !important;
+}
+
+
+.page-transition {
+  position: fixed;
+  inset: 0;
+  background: #0F2A44;
+  z-index: 99998;
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+.page-transition.active {
+  animation: pageSlide 1.2s ease-in-out forwards;
+}
+
+@keyframes pageSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  25% {
+    transform: translateX(0%);
+  }
+
+  45% {
+    transform: translateX(100%);
+  }
+
+  55% {
+    transform: translateX(100%);
+  }
+
+  75% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+  </style>
+</head>
+
+<body>
+  <div id="pageTransition" class="page-transition"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <!-- HEADER -->
+  <header class="fixed top-0 left-0 right-0 z-[5000] bg-[#FBFAF7]/92 backdrop-blur-xl border-b border-[#0F2A44]/10">
+    <div class="container-x h-[82px] flex items-center gap-5">
+
+      <a href="#home" class="flex items-center gap-3 shrink-0 nav-go" data-target="home">
+        <img src="assets/LOGO-removebg-preview.png" alt="LUAD LAI POON" class="w-16 h-16 object-contain">
+        <div class="hidden sm:block">
+          <div class="serif text-[#0F2A44] text-xl font-black leading-none tracking-wide">
+            LUAD LAI POON
+          </div>
+          <div class="text-xs text-[#667085] font-bold mt-1">
+            GRC / GFRC Specialist
+          </div>
+        </div>
+      </a>
+
+      <nav class="desktop-nav flex items-center justify-center gap-10 flex-1 text-[18px] font-black">
+        <a href="#home" class="nav-link nav-go page-link" data-target="home" data-i18n="nav_home">หน้าแรก</a>
+        <a href="#grc" class="nav-link nav-go page-link" data-target="grc" data-i18n="nav_grc">GRC คืออะไร</a>
+        <a href="#features" class="nav-link nav-go page-link" data-target="features" data-i18n="nav_features">คุณสมบัติ</a>
+        <a href="#comparison" class="nav-link nav-go page-link" data-target="comparison" data-i18n="nav_compare">ความแตกต่าง</a>
+        <a href="#process" class="nav-link nav-go page-link" data-target="process" data-i18n="nav_process">ขั้นตอน</a>
+        <!-- <a href="#services" class="nav-link nav-go" data-target="services" data-i18n="nav_services">บริการ</a> -->
+        <a href="#works" class="nav-link nav-go page-link" data-target="works" data-i18n="nav_works">ผลงาน</a>
+        <a href="#company" class="nav-link nav-go page-link" data-target="company" data-i18n="nav_company">Company Profile</a>
+        <a href="#contact" class="nav-link nav-go page-link" data-target="contact" data-i18n="nav_contact">ติดต่อ</a>
+      </nav>
+
+      <button id="menuBtn" class="md:hidden text-3xl text-[#0F2A44]">
+  ☰
+</button>
+
+      <div class="flex items-center gap-3 ml-auto shrink-0">
+        <div class="hidden sm:flex bg-[#F3F0EA] rounded-full p-1">
+          <button type="button" class="lang-btn active" data-lang="th">TH</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <a href="https://line.me/R/ti/p/%40438rpxou"
+           target="_blank"
+           rel="noopener"
+           class="hidden md:inline-flex btn-line">
+           LINE
+           </a>
+
+        <a href="#contact"
+           class="hidden md:inline-flex btn-primary nav-go"
+           data-target="contact"
+           data-i18n="nav_quote">
+          ขอใบเสนอราคา
+        </a>
+      </div>
+
+<!-- เบอร์ + เวลาทำการ -->
+  <div class="hidden xl:flex items-center gap-3 text-sm font-bold text-[#0F2A44] whitespace-nowrap shrink-0">
+
+    <span class="w-px h-9 bg-[#0F2A44]/15"></span>
+
+    <div class="leading-relaxed">
+      <a href="tel:0638370555" class="block hover:text-[#B88A2E] transition">
+        ☎ 063-837-0555
+      </a>
+      <a href="tel:0971847685" class="block hover:text-[#B88A2E] transition">
+        ☎ 097-184-7685
+      </a>
+    </div>
+
+    <span class="w-px h-9 bg-[#0F2A44]/15"></span>
+
+    <div class="leading-relaxed text-[#B88A2E]" data-i18n="nav_open">
+      จันทร์ - เสาร์<br>
+      09:00 - 17:00 น.
+    </div>
+
+  </div>
+
+    </div>
+
+    </div>
+  </header>
+
+  <div id="mobileMenu" class="hidden fixed top-[72px] left-0 w-full bg-[#F6FAF7] z-[4999] border-b border-[#0F2A44]/10 md:hidden">
+  <div class="px-6 py-5 flex flex-col gap-4 text-[#0F2A44] font-bold">
+    <a href="#home" class="page-link">หน้าแรก</a>
+    <a href="#grc" class="page-link">GRC คืออะไร</a>
+    <a href="#features" class="page-link">คุณสมบัติ</a>
+    <a href="#comparison" class="page-link">ความแตกต่าง</a>
+    <a href="#process" class="page-link">ขั้นตอน</a>
+    <a href="#works" class="page-link">ผลงาน</a>
+    <a href="#contact" class="page-link">ติดต่อ</a>
+  </div>
+</div>
+
+  <main>
+    <!-- HERO / EDUCATION FIRST -->
+    <section id="home" class="min-h-screen pt-[230px] pb-20 bg-[#FBFAF7] relative overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute -top-40 -right-32 w-[560px] h-[560px] rounded-full bg-[#B88A2E]/10 blur-3xl"></div>
+        <div class="absolute bottom-0 -left-44 w-[620px] h-[620px] rounded-full bg-[#0F2A44]/10 blur-3xl"></div>
+      </div>
+
+      <div class="container-x relative grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+
+        <div class="reveal-left">
+          <p class="eyebrow mb-5" data-i18n="hero_eyebrow">
+            GLASS FIBER REINFORCED CONCRETE
+          </p>
+
+          <h1 class="serif text-[76px] md:text-[120px] leading-[0.86] font-black text-[#0F2A44] mb-6">
+            GRC
+          </h1>
+
+          <h2 class="text-2xl md:text-4xl font-black text-[#B88A2E] mb-7 tracking-tight" data-i18n="hero_title">
+            วัสดุคอนกรีตเสริมใยแก้วสำหรับงานสถาปัตยกรรม
+          </h2>
+
+          <p class="text-lg md:text-xl text-[#334155] leading-9 max-w-2xl mb-6" data-i18n="hero_desc_1">
+            GRC หรือ GFRC คือวัสดุคอนกรีตที่เสริมแรงด้วยใยแก้ว เหมาะสำหรับงานตกแต่งอาคารที่ต้องการความประณีต น้ำหนักเบากว่าคอนกรีตทั่วไป และสามารถขึ้นรูปเป็นลวดลายหรือชิ้นงานสถาปัตยกรรมได้หลากหลาย
+          </p>
+
+          <p class="text-base md:text-lg text-[#667085] leading-9 max-w-2xl mb-9" data-i18n="hero_desc_2">
+            จุดสำคัญของ GRC คือช่วยให้ชิ้นงานบางลง เบาลง แต่ยังคงรายละเอียดของผิวงานได้ดี จึงนิยมใช้กับฟาซาด ผนังตกแต่ง บัว คิ้ว เสา และงานออกแบบเฉพาะโครงการ
+          </p>
+
+          <div class="flex flex-wrap gap-3 mb-8">
+            <a href="#grc" class="btn-primary nav-go" data-target="grc" data-i18n="hero_btn_learn">
+              อ่านต่อว่า GRC คืออะไร
+            </a>
+
+            <a href="#contact" class="btn-outline nav-go" data-target="contact" data-i18n="hero_btn_quote">
+              ปรึกษาฟรี / ขอประเมินราคา
+            </a>
+          </div>
+
+          <div class="flex flex-wrap gap-3 text-sm font-bold text-[#667085]">
+            <span class="px-4 py-2 rounded-full bg-white border border-[#0F2A44]/10" data-i18n="hero_tag_1">
+              น้ำหนักเบา
+            </span>
+            <span class="px-4 py-2 rounded-full bg-white border border-[#0F2A44]/10" data-i18n="hero_tag_2">
+              รายละเอียดคมชัด
+            </span>
+            <span class="px-4 py-2 rounded-full bg-white border border-[#0F2A44]/10" data-i18n="hero_tag_3">
+              ผลิตตามแบบ
+            </span>
+            <span class="px-4 py-2 rounded-full bg-white border border-[#0F2A44]/10" data-i18n="hero_tag_4">
+              เหมาะกับงานอาคาร
+            </span>
+          </div>
+        </div>
+
+        <div class="reveal-right">
+          <div class="relative float-soft">
+            <div class="absolute -inset-5 rounded-[42px] bg-[#B88A2E]/18 blur-2xl"></div>
+
+            <button type="button" class="image-preview relative block w-full h-[560px] rounded-[34px] overflow-hidden border border-[#0F2A44]/10 shadow-2xl">
+              <img src="assets/กำแพง.jpg"
+                   alt="GRC architectural detail"
+                   class="w-full h-full object-cover"
+                   loading="lazy">
+            </button>
+
+            <div class="absolute -bottom-8 left-8 right-8 card p-6">
+              <p class="text-xs font-black text-[#B88A2E] tracking-[0.2em] mb-2">
+                ARCHITECTURAL GRC
+              </p>
+              <h3 class="serif text-2xl font-black text-[#0F2A44] mb-2" data-i18n="hero_card_title">
+                งานตกแต่งอาคารที่เบาและละเอียดกว่า
+              </h3>
+              <p class="text-[#667085] leading-7" data-i18n="hero_card_desc">
+                เหมาะกับงานฟาซาด ผนังตกแต่ง และชิ้นงานสั่งผลิตตามแบบ
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- WHAT IS GRC -->
+    <section id="grc" class="section bg-[#F7F2E8]">
+      <div class="container-x grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+
+        <div class="reveal-left">
+          <button type="button" class="image-preview block w-full h-[560px] rounded-[34px] overflow-hidden border border-[#0F2A44]/10 shadow-xl">
+            <img src="assets/qwe.jpg"
+                 alt="What is GRC"
+                 class="w-full h-full object-cover"
+                 loading="lazy">
+          </button>
+        </div>
+
+        <div class="reveal-right">
+          <p class="eyebrow mb-5">WHAT IS GRC</p>
+
+          <h2 class="serif text-5xl md:text-6xl font-black text-[#0F2A44] leading-tight mb-7" data-i18n="grc_title">
+            GRC คืออะไร?
+          </h2>
+
+          <p class="text-lg text-[#334155] leading-9 mb-5" data-i18n="grc_p1">
+            GRC หรือ Glass Fiber Reinforced Concrete คือคอนกรีตเสริมใยแก้วที่ถูกพัฒนาให้เหมาะกับงานสถาปัตยกรรม โดยใช้ใยแก้วช่วยเสริมแรงแทนการพึ่งพาเหล็กเสริมแบบงานคอนกรีตทั่วไป
+          </p>
+
+          <p class="text-lg text-[#667085] leading-9 mb-5" data-i18n="grc_p2">
+            ด้วยคุณสมบัติที่สามารถผลิตเป็นชิ้นงานบาง น้ำหนักเบา และเก็บรายละเอียดของแม่พิมพ์ได้ดี GRC จึงเหมาะกับงานตกแต่งอาคารที่ต้องการทั้งความสวยงามและความแม่นยำของรูปทรง
+          </p>
+
+          <p class="text-lg text-[#667085] leading-9 mb-8" data-i18n="grc_p3">
+            งานที่พบได้บ่อย เช่น แผงฟาซาด ผนังตกแต่ง บัว คิ้ว เสา กรอบช่องเปิด งานลวดลายไทย และชิ้นงานออกแบบเฉพาะสำหรับโครงการ
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="card p-6">
+              <h3 class="serif text-2xl font-black text-[#0F2A44] mb-3" data-i18n="grc_box_1_title">
+                เบากว่า
+              </h3>
+              <p class="text-[#667085] leading-8" data-i18n="grc_box_1_desc">
+                ลดภาระน้ำหนักของชิ้นงาน เหมาะกับงานติดตั้งบนอาคาร
+              </p>
+            </div>
+
+            <div class="card p-6">
+              <h3 class="serif text-2xl font-black text-[#0F2A44] mb-3" data-i18n="grc_box_2_title">
+                รายละเอียดดีกว่า
+              </h3>
+              <p class="text-[#667085] leading-8" data-i18n="grc_box_2_desc">
+                เก็บลวดลาย ผิวสัมผัส และรูปทรงจากแม่พิมพ์ได้คมชัด
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="section bg-[#FBFAF7]">
+      <div class="container-x">
+
+        <div class="text-center max-w-4xl mx-auto mb-14 reveal">
+          <p class="eyebrow mb-5">MATERIAL ADVANTAGES</p>
+
+          <h2 class="serif text-5xl md:text-6xl font-black text-[#0F2A44] mb-7" data-i18n="features_title">
+            คุณสมบัติเด่นของ GRC
+          </h2>
+
+          <p class="text-lg text-[#667085] leading-9" data-i18n="features_desc">
+            GRC ถูกเลือกใช้ในงานสถาปัตยกรรมเพราะสามารถตอบโจทย์ได้ทั้งด้านน้ำหนัก ความประณีตของรายละเอียด ความยืดหยุ่นในการออกแบบ และความเหมาะสมกับงานตกแต่งอาคาร
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+
+          <div class="card p-7 reveal">
+            <div class="w-12 h-[2px] bg-[#B88A2E] mb-6"></div>
+            <h3 class="serif text-2xl font-black text-[#0F2A44] mb-4" data-i18n="feature_1_title">
+              Lightweight
+            </h3>
+            <p class="text-[#667085] leading-8" data-i18n="feature_1_desc">
+              ชิ้นงานสามารถออกแบบให้บางและเบากว่าคอนกรีตหล่อทั่วไป ช่วยลดภาระโครงสร้างและสะดวกต่อการติดตั้ง
+            </p>
+          </div>
+
+          <div class="card p-7 reveal">
+            <div class="w-12 h-[2px] bg-[#B88A2E] mb-6"></div>
+            <h3 class="serif text-2xl font-black text-[#0F2A44] mb-4" data-i18n="feature_2_title">
+              Fine Detail
+            </h3>
+            <p class="text-[#667085] leading-8" data-i18n="feature_2_desc">
+              เหมาะกับงานลวดลาย งานโค้ง งานบัว คิ้ว เสา และพื้นผิวพิเศษที่ต้องการรายละเอียดคมชัด
+            </p>
+          </div>
+
+          <div class="card p-7 reveal">
+            <div class="w-12 h-[2px] bg-[#B88A2E] mb-6"></div>
+            <h3 class="serif text-2xl font-black text-[#0F2A44] mb-4" data-i18n="feature_3_title">
+              Design Freedom
+            </h3>
+            <p class="text-[#667085] leading-8" data-i18n="feature_3_desc">
+              สามารถผลิตตามแบบเฉพาะของโครงการ รองรับรูปทรง ลวดลาย และขนาดที่หลากหลาย
+            </p>
+          </div>
+
+          <div class="card p-7 reveal">
+            <div class="w-12 h-[2px] bg-[#B88A2E] mb-6"></div>
+            <h3 class="serif text-2xl font-black text-[#0F2A44] mb-4" data-i18n="feature_4_title">
+            Fire Resistant
+          </h3>
+          <p class="text-[#667085] leading-8" data-i18n="feature_4_desc">
+            วัสดุไม่ลามไฟ เหมาะกับงานสถาปัตยกรรมที่ต้องการความปลอดภัย
+         </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+
+     <!-- COMPARISON -->
+    <section id="comparison" class="section bg-[#0F2A44] text-white overflow-hidden">
+      <div class="container-x grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+
+        <div class="reveal-left">
+          <p class="eyebrow mb-5">GRC VS CONVENTIONAL CONCRETE</p>
+
+          <h2 class="serif text-5xl md:text-6xl font-black leading-tight mb-7" data-i18n="compare_title">
+            GRC ต่างจากปูนทั่วไปอย่างไร?
+          </h2>
+
+          <p class="text-lg text-white/75 leading-9 mb-8" data-i18n="compare_desc">
+            GRC ถูกออกแบบมาเพื่องานสถาปัตยกรรมโดยเฉพาะ จุดเด่นคือสามารถทำชิ้นงานให้บางและเบากว่า แต่ยังคงรายละเอียดของลวดลายและรูปทรงได้ดีกว่างานปูนหรือคอนกรีตหล่อทั่วไป
+          </p>
+
+          <div class="space-y-4">
+            <div class="bg-white/8 border border-white/10 rounded-[26px] p-6">
+              <h3 class="serif text-2xl font-black text-[#D6B15F] mb-3" data-i18n="compare_1_title">
+                น้ำหนักและความหนา
+              </h3>
+              <p class="text-white/72 leading-8" data-i18n="compare_1_desc">
+                GRC สามารถผลิตเป็นชิ้นงานบางลงได้ จึงช่วยลดน้ำหนักเมื่อเทียบกับคอนกรีตหล่อทั่วไป เหมาะกับงานติดตั้งบนอาคาร
+              </p>
+            </div>
+
+            <div class="bg-white/8 border border-white/10 rounded-[26px] p-6">
+              <h3 class="serif text-2xl font-black text-[#D6B15F] mb-3" data-i18n="compare_2_title">
+                รายละเอียดของลวดลาย
+              </h3>
+              <p class="text-white/72 leading-8" data-i18n="compare_2_desc">
+                GRC เก็บรายละเอียดจากแม่พิมพ์ได้ดี เหมาะกับงานบัว คิ้ว เสา ผนังลาย งานโค้ง และงานที่ต้องการความประณีต
+              </p>
+            </div>
+
+            <div class="bg-white/8 border border-white/10 rounded-[26px] p-6">
+              <h3 class="serif text-2xl font-black text-[#D6B15F] mb-3" data-i18n="compare_3_title">
+                ความยืดหยุ่นในการออกแบบ
+              </h3>
+              <p class="text-white/72 leading-8" data-i18n="compare_3_desc">
+                สามารถผลิตตามแบบเฉพาะโครงการได้หลากหลาย ทั้งงานฟาซาด ผนังตกแต่ง งานลวดลาย และองค์ประกอบอาคาร
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-right">
+          <button type="button" class="image-preview block w-full h-[590px] rounded-[34px] overflow-hidden border border-white/10 shadow-2xl">
+            <img src="assets/แตกต่าง.jpg"
+                 alt="GRC compared with conventional concrete"
+                 class="w-full h-full object-cover"
+                 loading="lazy">
+          </button>
+
+          <p class="text-center text-white/55 mt-5 font-bold" data-i18n="image_hint">
+            กดที่รูปเพื่อดูภาพขนาดใหญ่
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="section bg-[#F7F2E8]">
+      <div class="container-x">
+
+        <div class="text-center max-w-4xl mx-auto mb-14 reveal">
+          <p class="eyebrow mb-5">PRODUCTION PROCESS</p>
+
+          <h2 class="serif text-5xl md:text-6xl font-black text-[#0F2A44] mb-7" data-i18n="process_title">
+            ขั้นตอนการผลิต GRC
+          </h2>
+
+          <p class="text-lg text-[#667085] leading-9" data-i18n="process_desc">
+            งาน GRC ที่ดีเริ่มจากการเข้าใจแบบ การเลือกวิธีผลิตที่เหมาะสม การควบคุมคุณภาพระหว่างผลิต และการตรวจสอบชิ้นงานก่อนส่งมอบ
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+
+          <div class="card p-7 reveal-left">
+            <button type="button" class="image-preview block w-full h-[360px] rounded-[24px] overflow-hidden mb-7">
+              <img src="assets/แบบ.jpg"
+                   alt="GRC production"
+                   class="w-full h-full object-cover"
+                   loading="lazy">
+            </button>
+
+            <h3 class="serif text-3xl font-black text-[#0F2A44] mb-6" data-i18n="production_title">
+              จากแบบสู่ชิ้นงานจริง
+            </h3>
+
+            <div class="space-y-5">
+              <div class="flex gap-4">
+                <div class="w-9 h-9 rounded-full bg-[#0F2A44] text-white flex items-center justify-center font-black shrink-0">1</div>
+                <p class="text-[#667085] leading-8" data-i18n="production_1">
+                  ตรวจสอบแบบ ขนาด ลวดลาย รายละเอียดผิว และตำแหน่งติดตั้งของชิ้นงาน
+                </p>
+              </div>
+
+              <div class="flex gap-4">
+                <div class="w-9 h-9 rounded-full bg-[#0F2A44] text-white flex items-center justify-center font-black shrink-0">2</div>
+                <p class="text-[#667085] leading-8" data-i18n="production_2">
+                  เตรียมแม่พิมพ์ให้เหมาะกับรูปทรง ความละเอียด และผิวสัมผัสที่ต้องการ
+                </p>
+              </div>
+
+              <div class="flex gap-4">
+                <div class="w-9 h-9 rounded-full bg-[#0F2A44] text-white flex items-center justify-center font-black shrink-0">3</div>
+                <p class="text-[#667085] leading-8" data-i18n="production_3">
+                  ผลิตชิ้นงาน GRC โดยควบคุมความหนา น้ำหนัก และรายละเอียดของผิวงาน
+                </p>
+              </div>
+
+              <div class="flex gap-4">
+                <div class="w-9 h-9 rounded-full bg-[#0F2A44] text-white flex items-center justify-center font-black shrink-0">4</div>
+                <p class="text-[#667085] leading-8" data-i18n="production_4">
+                  บ่มชิ้นงาน ตรวจสอบคุณภาพ และเตรียมพร้อมสำหรับส่งมอบหรือติดตั้ง
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card p-7 reveal-right">
+            <h3 class="serif text-3xl font-black text-[#0F2A44] mb-6" data-i18n="qc_title">
+              ตรวจสอบก่อนส่งมอบ
+            </h3>
+
+            <p class="text-[#667085] leading-9 mb-7" data-i18n="qc_desc">
+              ก่อนส่งมอบ เราตรวจสอบทั้งขนาด รูปทรง ผิวงาน รายละเอียด และความพร้อมของชิ้นงาน เพื่อให้เหมาะกับการติดตั้งจริง
+            </p>
+
+            <div class="space-y-4">
+              <div class="border border-[#0F2A44]/10 rounded-[22px] p-5 bg-white/60">
+                <h4 class="font-black text-[#0F2A44] mb-2" data-i18n="qc_1_title">ตรวจขนาดและรูปทรง</h4>
+                <p class="text-[#667085] leading-8" data-i18n="qc_1_desc">ตรวจสอบให้ใกล้เคียงกับแบบและตำแหน่งใช้งานจริง</p>
+              </div>
+
+              <div class="border border-[#0F2A44]/10 rounded-[22px] p-5 bg-white/60">
+                <h4 class="font-black text-[#0F2A44] mb-2" data-i18n="qc_2_title">ตรวจผิวงานและรายละเอียด</h4>
+                <p class="text-[#667085] leading-8" data-i18n="qc_2_desc">ดูความเรียบร้อยของผิว ลวดลาย ขอบมุม และรอยต่อ</p>
+              </div>
+
+              <div class="border border-[#0F2A44]/10 rounded-[22px] p-5 bg-white/60">
+                <h4 class="font-black text-[#0F2A44] mb-2" data-i18n="qc_3_title">เตรียมพร้อมก่อนติดตั้ง</h4>
+                <p class="text-[#667085] leading-8" data-i18n="qc_3_desc">ตรวจความพร้อมของชิ้นงานก่อนขนส่ง ส่งมอบ หรือเข้าหน้างาน</p>
+              </div>
+            </div>
+
+            <div class="mt-7">
+              <a href="#contact" class="btn-primary nav-go" data-target="contact" data-i18n="qc_btn">
+                ปรึกษาเรื่องงาน GRC ฟรี
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+        <!-- INSTALLATION -->
+    <section id="installation" class="section bg-[#FBFAF7]">
+      <div class="container-x grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+
+        <div class="reveal-left">
+          <p class="eyebrow mb-5">INSTALLATION METHOD</p>
+
+          <h2 class="serif text-5xl md:text-6xl font-black text-[#0F2A44] leading-tight mb-7" data-i18n="install_title">
+            วิธีติดตั้งงาน GRC
+          </h2>
+
+          <p class="text-lg text-[#667085] leading-9 mb-8" data-i18n="install_desc">
+            การติดตั้ง GRC ต้องดูทั้งน้ำหนักชิ้นงาน จุดยึด โครงสร้างรองรับ แนวระดับ และรอยต่อ เพื่อให้งานออกมาสวย เรียบร้อย และเหมาะกับหน้างานจริง
+          </p>
+
+          <div class="space-y-4">
+            <div class="card p-5">
+              <h3 class="font-black text-[#0F2A44] mb-2" data-i18n="install_1_title">1. ตรวจสอบพื้นที่ติดตั้ง</h3>
+              <p class="text-[#667085] leading-8" data-i18n="install_1_desc">ตรวจแนว ระดับ ระยะ และโครงสร้างรองรับก่อนเริ่มงาน</p>
+            </div>
+
+            <div class="card p-5">
+              <h3 class="font-black text-[#0F2A44] mb-2" data-i18n="install_2_title">2. กำหนดตำแหน่งยึด</h3>
+              <p class="text-[#667085] leading-8" data-i18n="install_2_desc">วางตำแหน่งยึด จุดต่อ และระยะเผื่อให้เหมาะกับชิ้นงานจริง</p>
+            </div>
+
+            <div class="card p-5">
+              <h3 class="font-black text-[#0F2A44] mb-2" data-i18n="install_3_title">3. ติดตั้งและเก็บรายละเอียด</h3>
+              <p class="text-[#667085] leading-8" data-i18n="install_3_desc">ติดตั้งตามแนวที่กำหนด เก็บรอยต่อ และตรวจความเรียบร้อยก่อนส่งมอบ</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-right">
+          <button type="button" class="image-preview block w-full h-[560px] rounded-[34px] overflow-hidden border border-[#0F2A44]/10 shadow-xl">
+            <img src="assets/gff.jpg"
+                 alt="GRC installation"
+                 class="w-[70%] h-auto mx-auto object-contain"
+                 loading="lazy">
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SERVICES
+    <section id="services" class="section bg-[#F7F2E8]">
+      <div class="container-x">
+
+        <div class="text-center max-w-4xl mx-auto mb-14 reveal">
+          <p class="eyebrow mb-5">OUR SERVICES</p>
+
+          <h2 class="serif text-5xl md:text-6xl font-black text-[#0F2A44] mb-7" data-i18n="services_title">
+            บริการงาน GRC / GFRC
+          </h2>
+
+          <p class="text-lg text-[#667085] leading-9" data-i18n="services_desc">
+            รับผลิตและติดตั้งงาน GRC สำหรับงานสถาปัตยกรรม งานฟาซาด ผนังตกแต่ง บัว คิ้ว เสา งานลวดลาย และงานสั่งผลิตตามแบบโครงการ
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+          <div class="card overflow-hidden reveal">
+            <button type="button" class="image-preview block w-full h-[260px] overflow-hidden">
+              <img src="assets/img/service-facade.jpg" alt="GRC facade" class="w-full h-full object-cover" loading="lazy">
+            </button>
+            <div class="p-7">
+              <h3 class="serif text-2xl font-black text-[#0F2A44] mb-3" data-i18n="service_1_title">งานฟาซาดอาคาร</h3>
+              <p class="text-[#667085] leading-8 mb-5" data-i18n="service_1_desc">แผงตกแต่งภายนอกอาคาร เพิ่มมิติและเอกลักษณ์ให้ตัวอาคาร</p>
+              <a href="#contact" class="btn-primary nav-go" data-target="contact" data-i18n="service_btn">ขอใบเสนอราคา</a>
+            </div>
+          </div>
+
+          <div class="card overflow-hidden reveal">
+            <button type="button" class="image-preview block w-full h-[260px] overflow-hidden">
+              <img src="assets/img/service-wall.jpg" alt="GRC decorative wall" class="w-full h-full object-cover" loading="lazy">
+            </button>
+            <div class="p-7">
+              <h3 class="serif text-2xl font-black text-[#0F2A44] mb-3" data-i18n="service_2_title">ผนังตกแต่ง</h3>
+              <p class="text-[#667085] leading-8 mb-5" data-i18n="service_2_desc">งานผนังลวดลาย ผิวสัมผัส และชิ้นงานตกแต่งภายในหรือภายนอก</p>
+              <a href="#contact" class="btn-primary nav-go" data-target="contact" data-i18n="service_btn">ขอใบเสนอราคา</a>
+            </div>
+          </div>
+
+          <div class="card overflow-hidden reveal">
+            <button type="button" class="image-preview block w-full h-[260px] overflow-hidden">
+              <img src="assets/img/service-moulding.jpg" alt="GRC moulding" class="w-full h-full object-cover" loading="lazy">
+            </button>
+            <div class="p-7">
+              <h3 class="serif text-2xl font-black text-[#0F2A44] mb-3" data-i18n="service_3_title">บัว คิ้ว เสา</h3>
+              <p class="text-[#667085] leading-8 mb-5" data-i18n="service_3_desc">งานบัว คิ้ว เสา กรอบช่องเปิด และองค์ประกอบตกแต่งอาคาร</p>
+              <a href="#contact" class="btn-primary nav-go" data-target="contact" data-i18n="service_btn">ขอใบเสนอราคา</a>
+            </div>
+          </div>
+
+          <div class="card overflow-hidden reveal">
+            <button type="button" class="image-preview block w-full h-[260px] overflow-hidden">
+              <img src="assets/img/service-thai.jpg" alt="Thai architectural GRC" class="w-full h-full object-cover" loading="lazy">
+            </button>
+            <div class="p-7">
+              <h3 class="serif text-2xl font-black text-[#0F2A44] mb-3" data-i18n="service_4_title">งานวัด / ไทยประยุกต์</h3>
+              <p class="text-[#667085] leading-8 mb-5" data-i18n="service_4_desc">งานลวดลายไทย งานประดับ และชิ้นงานที่ต้องการรายละเอียดสูง</p>
+              <a href="#contact" class="btn-primary nav-go" data-target="contact" data-i18n="service_btn">ขอใบเสนอราคา</a>
+            </div>
+          </div>
+
+          <div class="card overflow-hidden reveal">
+            <button type="button" class="image-preview block w-full h-[260px] overflow-hidden">
+              <img src="assets/img/service-custom.jpg" alt="Custom GRC" class="w-full h-full object-cover" loading="lazy">
+            </button>
+            <div class="p-7">
+              <h3 class="serif text-2xl font-black text-[#0F2A44] mb-3" data-i18n="service_5_title">งานสั่งผลิตตามแบบ</h3>
+              <p class="text-[#667085] leading-8 mb-5" data-i18n="service_5_desc">ผลิตชิ้นงานตามแบบสถาปนิก เจ้าของโครงการ หรือแบบเฉพาะพื้นที่</p>
+              <a href="#contact" class="btn-primary nav-go" data-target="contact" data-i18n="service_btn">ขอใบเสนอราคา</a>
+            </div>
+          </div>
+
+          <div class="card overflow-hidden reveal">
+            <button type="button" class="image-preview block w-full h-[260px] overflow-hidden">
+              <img src="assets/img/service-install.jpg" alt="GRC production and installation" class="w-full h-full object-cover" loading="lazy">
+            </button>
+            <div class="p-7">
+              <h3 class="serif text-2xl font-black text-[#0F2A44] mb-3" data-i18n="service_6_title">ผลิตพร้อมติดตั้ง</h3>
+              <p class="text-[#667085] leading-8 mb-5" data-i18n="service_6_desc">ดูแลตั้งแต่ให้คำปรึกษา ผลิตชิ้นงาน วางแผนติดตั้ง และตรวจงานก่อนส่งมอบ</p>
+              <a href="#contact" class="btn-primary nav-go" data-target="contact" data-i18n="service_btn">ขอใบเสนอราคา</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section> -->
+    <!-- WORKS -->
+    <section id="works" class="section bg-[#FBFAF7]">
+      <div class="container-x">
+
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12 reveal">
+          <div>
+            <p class="eyebrow mb-5">SELECTED WORKS</p>
+
+            <h2 class="serif text-5xl md:text-6xl font-black text-[#0F2A44] mb-6" data-i18n="works_title">
+              ผลงานที่ผ่านมา
+            </h2>
+
+            <p class="text-lg text-[#667085] leading-9 max-w-3xl" data-i18n="works_desc">
+              ตัวอย่างงาน GRC / GFRC สำหรับงานฟาซาด ผนังตกแต่ง บัว คิ้ว เสา งานลวดลาย และงานสถาปัตยกรรมตามแบบโครงการ
+            </p>
+          </div>
+
+          <a href="#contact" class="btn-primary nav-go w-fit" data-target="contact" data-i18n="works_btn">
+            ขอใบเสนอราคา
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+          <article class="card overflow-hidden reveal">
+            <button type="button" class="image-preview block w-full h-[310px] overflow-hidden">
+
+              <img src="assets/malon.jpg" alt="GRC facade project" class="w-full h-full object-cover" loading="lazy">
+            </button>
+            <div class="p-7">
+              <p class="text-xs font-black text-[#B88A2E] tracking-[0.18em] mb-3">houses and buildings</p>
+              <h3 class="serif text-2xl font-black text-[#0F2A44] mb-3" data-i18n="work_1_title">บ้าน / อาคาร</h3>
+              <p class="text-[#667085] leading-8 mb-6" data-i18n="work_1_desc">ผลงานตัวอย่างบ้านและอาคารในสไตล์ต่างๆ</p>
+
+              <div class="flex flex-wrap gap-3">
+                <a href="#contact" class="btn-primary nav-go" data-target="contact" data-i18n="btn_quote">ขอใบเสนอราคา</a>
+                <a href="work-detail1.html" class="btn-outline nav-go page-link" data-target="work-detail1.html" data-i18n="btn_detail">ดูรายละเอียด</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card overflow-hidden reveal">
+            <button type="button" class="image-preview block w-full h-[310px] overflow-hidden">
+
+              <img src="assets/เยาวราช.jpg" alt="GRC decorative wall project" class="w-full h-full object-cover" loading="lazy">
+            </button>
+            <div class="p-7">
+              <p class="text-xs font-black text-[#B88A2E] tracking-[0.18em] mb-3">Landmarks and tourist attractions</p>
+              <h3 class="serif text-2xl font-black text-[#0F2A44] mb-3" data-i18n="work_2_title">แลนด์มาร์ค / สถานที่ท่องเที่ยว</h3>
+              <p class="text-[#667085] leading-8 mb-6" data-i18n="work_2_desc">ผลงานตัวอย่างแลนมาร์คและสถานที่ท่องเที่ยวในประเทศไทย</p>
+
+              <div class="flex flex-wrap gap-3">
+                <a href="#contact" class="btn-primary nav-go" data-target="contact" data-i18n="btn_quote">ขอใบเสนอราคา</a>
+                <a href="work-detail2.html" class="btn-outline nav-go page-link" data-target="work-detail2.html" data-i18n="btn_detail">ดูรายละเอียด</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card overflow-hidden reveal">
+            <button type="button" class="image-preview block w-full h-[310px] overflow-hidden">
+
+              <img src="assets/โรงแรม (2).jpg" alt="GRC moulding project" class="w-full h-full object-cover" loading="lazy">
+            </button>
+            <div class="p-7">
+              <p class="text-xs font-black text-[#B88A2E] tracking-[0.18em] mb-3">Hotels and Resorts</p>
+              <h3 class="serif text-2xl font-black text-[#0F2A44] mb-3" data-i18n="work_3_title">โรงแรม / รีสอร์ท</h3>
+              <p class="text-[#667085] leading-8 mb-6" data-i18n="work_3_desc">ผลงานตัวอย่างโรงแรมและรีสอร์ทที่เลือกใช้ GRC ตกแต่ง</p>
+
+              <div class="flex flex-wrap gap-3">
+                <a href="#contact" class="btn-primary nav-go" data-target="contact" data-i18n="btn_quote">ขอใบเสนอราคา</a>
+                <a href="work-detail3.html" class="btn-outline nav-go page-link" data-target="work-detail3" data-i18n="btn_detail">ดูรายละเอียด</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card overflow-hidden reveal">
+            <button type="button" class="image-preview block w-full h-[310px] overflow-hidden">
+
+              <img src="assets/เพชรบูรณ์.jpg" alt="Thai architectural GRC project" class="w-full h-full object-cover" loading="lazy">
+            </button>
+            <div class="p-7">
+              <p class="text-xs font-black text-[#B88A2E] tracking-[0.18em] mb-3">Temples and monasteries</p>
+              <h3 class="serif text-2xl font-black text-[#0F2A44] mb-3" data-i18n="work_4_title">งานวัด / ไทยประยุกต์</h3>
+              <p class="text-[#667085] leading-8 mb-6" data-i18n="work_4_desc">ตัวอย่างผลงานวัดและอารามที่ใช้ GRC เพิ่มความสวยงามและลวดลายที่ชัดเจน</p>
+
+              <div class="flex flex-wrap gap-3">
+                <a href="#contact" class="btn-primary nav-go" data-target="contact" data-i18n="btn_quote">ขอใบเสนอราคา</a>
+                <a href="work-detail4.html" class="btn-outline nav-go page-link" data-target="work-detail4" data-i18n="btn_detail">ดูรายละเอียด</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card overflow-hidden reveal">
+            <button type="button" class="image-preview block w-full h-[310px] overflow-hidden">
+
+              <img src="assets/bn.jpg" alt="Custom GRC project" class="w-full h-full object-cover" loading="lazy">
+            </button>
+            <div class="p-7">
+              <p class="text-xs font-black text-[#B88A2E] tracking-[0.18em] mb-3">Pattern/interior</p>
+              <h3 class="serif text-2xl font-black text-[#0F2A44] mb-3" data-i18n="work_5_title">ลวดลาย / ภายใน</h3>
+              <p class="text-[#667085] leading-8 mb-6" data-i18n="work_5_desc">งานลวดลาย งานประดับ และชิ้นงานที่ต้องการรายละเอียดสูงตามแบบเฉพาะ</p>
+
+              <div class="flex flex-wrap gap-3">
+                <a href="#contact" class="btn-primary nav-go" data-target="contact" data-i18n="btn_quote">ขอใบเสนอราคา</a>
+                <a href="work-detail5.html" class="btn-outline nav-go page-link" data-target="work-detail5.html" data-i18n="btn_detail">ดูรายละเอียด</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card overflow-hidden reveal">
+            <button type="button" class="image-preview block w-full h-[310px] overflow-hidden">
+
+              <img src="assets/เก้าอี้.jpg" alt="GRC installation project" class="w-full h-full object-cover" loading="lazy">
+            </button>
+            <div class="p-7">
+              <p class="text-xs font-black text-[#B88A2E] tracking-[0.18em] mb-3">Special order</p>
+              <h3 class="serif text-2xl font-black text-[#0F2A44] mb-3" data-i18n="work_6_title">งานสั่งผลิตพิเศษ</h3>
+              <p class="text-[#667085] leading-8 mb-6" data-i18n="work_6_desc">ตัวอย่างงานสั่งทำพิเศษที่ต้องใช้ความละเอียดและตรงตามแบบ</p>
+
+              <div class="flex flex-wrap gap-3">
+                <a href="#contact" class="btn-primary nav-go" data-target="contact" data-i18n="btn_quote">ขอใบเสนอราคา</a>
+                <a href="work-detail6.html" class="btn-outline nav-go page-link" data-target="work-detail6.html" data-i18n="btn_detail">ดูรายละเอียด</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div id="imageLightbox" class="fixed inset-0 z-[99999] hidden items-center justify-center p-6 bg-black/45 backdrop-blur-[14px]">
+      <button type="button" id="lightboxClose" class="fixed top-6 right-6 bg-white text-[#0F2A44] font-black rounded-full px-5 py-3 shadow-xl">
+        ปิด
+      </button>
+
+      <img id="lightboxImg"
+           src=""
+           alt=""
+           class="max-w-[92vw] max-h-[86vh] object-contain rounded-[26px] shadow-2xl scale-95 opacity-0 transition duration-300">
+    </div>
+     <!-- WORK DETAILS -->
+    <section id="detail-facade" class="section bg-[#F7F2E8]">
+      <div class="container-x">
+
+        <div class="text-center max-w-4xl mx-auto mb-14 reveal">
+          <p class="eyebrow mb-5">WORK DETAILS</p>
+
+          <h2 class="serif text-5xl md:text-6xl font-black text-[#0F2A44] mb-7" data-i18n="details_title">
+            รายละเอียดงานที่ให้บริการ
+          </h2>
+
+          <p class="text-lg text-[#667085] leading-9" data-i18n="details_desc">
+            เลือกประเภทงานให้เหมาะกับโครงการ พร้อมให้คำปรึกษาเบื้องต้นฟรีก่อนเริ่มผลิตจริง
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+          <div class="card p-7 reveal">
+            <p class="eyebrow mb-4">FACADE</p>
+            <h3 class="serif text-3xl font-black text-[#0F2A44] mb-4" data-i18n="detail_facade_title">
+              งานฟาซาด GRC
+            </h3>
+            <p class="text-[#667085] leading-9 mb-5" data-i18n="detail_facade_desc">
+              เหมาะสำหรับอาคารที่ต้องการผิวหน้าตกแต่งเฉพาะตัว สามารถออกแบบลวดลาย รูปทรง และขนาดให้เข้ากับสถาปัตยกรรมของโครงการ
+            </p>
+            <ul class="space-y-3 text-[#667085] font-bold leading-8">
+              <li data-i18n="detail_facade_1">แผงตกแต่งภายนอกอาคาร</li>
+              <li data-i18n="detail_facade_2">ฟาซาดลวดลายเฉพาะโครงการ</li>
+              <li data-i18n="detail_facade_3">ผลิตตามแบบและขนาดหน้างาน</li>
+            </ul>
+          </div>
+
+          <div id="detail-wall" class="card p-7 reveal">
+            <p class="eyebrow mb-4">DECORATIVE WALL</p>
+            <h3 class="serif text-3xl font-black text-[#0F2A44] mb-4" data-i18n="detail_wall_title">
+              ผนังตกแต่ง GRC
+            </h3>
+            <p class="text-[#667085] leading-9 mb-5" data-i18n="detail_wall_desc">
+              งานผนังตกแต่งช่วยเพิ่มมิติให้พื้นที่ ทั้งภายในและภายนอก สามารถทำเป็นลวดลาย พื้นผิว หรือแพทเทิร์นเฉพาะได้
+            </p>
+            <ul class="space-y-3 text-[#667085] font-bold leading-8">
+              <li data-i18n="detail_wall_1">ผนังลวดลาย / ผนัง Texture</li>
+              <li data-i18n="detail_wall_2">งานตกแต่งภายในและภายนอก</li>
+              <li data-i18n="detail_wall_3">รองรับงานสั่งผลิตพิเศษ</li>
+            </ul>
+          </div>
+
+          <div id="detail-moulding" class="card p-7 reveal">
+            <p class="eyebrow mb-4">MOULDING</p>
+            <h3 class="serif text-3xl font-black text-[#0F2A44] mb-4" data-i18n="detail_moulding_title">
+              บัว คิ้ว เสา และองค์ประกอบตกแต่ง
+            </h3>
+            <p class="text-[#667085] leading-9 mb-5" data-i18n="detail_moulding_desc">
+              เหมาะกับงานที่ต้องการความคมชัดของรายละเอียด เช่น บัว คิ้ว กรอบช่องเปิด เสา และงานตกแต่งอาคาร
+            </p>
+            <ul class="space-y-3 text-[#667085] font-bold leading-8">
+              <li data-i18n="detail_moulding_1">บัว คิ้ว กรอบหน้าต่าง</li>
+              <li data-i18n="detail_moulding_2">เสา / หัวเสา / ฐานเสา</li>
+              <li data-i18n="detail_moulding_3">งานลวดลายละเอียด</li>
+            </ul>
+          </div>
+
+          <div id="detail-thai" class="card p-7 reveal">
+            <p class="eyebrow mb-4">THAI ARCHITECTURE</p>
+            <h3 class="serif text-3xl font-black text-[#0F2A44] mb-4" data-i18n="detail_thai_title">
+              งานวัด / ไทยประยุกต์
+            </h3>
+            <p class="text-[#667085] leading-9 mb-5" data-i18n="detail_thai_desc">
+              งานลวดลายไทยและองค์ประกอบประดับอาคารที่ต้องการความละเอียดสูง สามารถผลิตตามแบบเฉพาะได้
+            </p>
+            <ul class="space-y-3 text-[#667085] font-bold leading-8">
+              <li data-i18n="detail_thai_1">งานลายไทย / งานประดับ</li>
+              <li data-i18n="detail_thai_2">งานวัด ศาลา อาคารไทยประยุกต์</li>
+              <li data-i18n="detail_thai_3">ผลิตตามแบบเฉพาะ</li>
+            </ul>
+          </div>
+
+          <div id="detail-custom" class="card p-7 reveal">
+            <p class="eyebrow mb-4">CUSTOM MADE</p>
+            <h3 class="serif text-3xl font-black text-[#0F2A44] mb-4" data-i18n="detail_custom_title">
+              งานสั่งผลิตพิเศษ
+            </h3>
+            <p class="text-[#667085] leading-9 mb-5" data-i18n="detail_custom_desc">
+              รองรับงานตามแบบสถาปนิก เจ้าของโครงการ หรือแบบเฉพาะพื้นที่ สามารถปรับรูปทรง ขนาด และรายละเอียดให้เหมาะกับงานจริง
+            </p>
+            <ul class="space-y-3 text-[#667085] font-bold leading-8">
+              <li data-i18n="detail_custom_1">ผลิตตามแบบ Drawing</li>
+              <li data-i18n="detail_custom_2">งานรูปทรงเฉพาะ</li>
+              <li data-i18n="detail_custom_3">ให้คำปรึกษาก่อนผลิต</li>
+            </ul>
+          </div>
+
+          <div id="detail-install" class="card p-7 reveal">
+            <p class="eyebrow mb-4">INSTALLATION</p>
+            <h3 class="serif text-3xl font-black text-[#0F2A44] mb-4" data-i18n="detail_install_title">
+              งานผลิตพร้อมติดตั้ง
+            </h3>
+            <p class="text-[#667085] leading-9 mb-5" data-i18n="detail_install_desc">
+              ดูแลตั้งแต่ตรวจแบบ ผลิตชิ้นงาน วางแผนติดตั้ง และตรวจสอบความเรียบร้อยก่อนส่งมอบ
+            </p>
+            <ul class="space-y-3 text-[#667085] font-bold leading-8">
+              <li data-i18n="detail_install_1">วางแผนติดตั้งตามหน้างาน</li>
+              <li data-i18n="detail_install_2">ตรวจแนว ระดับ และรอยต่อ</li>
+              <li data-i18n="detail_install_3">ตรวจสอบก่อนส่งมอบ</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPANY PROFILE -->
+    <section id="company" class="section bg-[#0F2A44] text-white overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute -top-40 right-0 w-[520px] h-[520px] bg-[#B88A2E]/20 rounded-full blur-3xl"></div>
+      </div>
+
+      <div class="container-x relative grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+
+        <div class="reveal-left">
+          <p class="eyebrow mb-5">COMPANY PROFILE</p>
+
+          <h2 class="serif text-5xl md:text-6xl font-black leading-tight mb-7" data-i18n="company_title">
+            LUAD LAI POON
+          </h2>
+
+          <p class="text-lg text-white/75 leading-9 mb-8" data-i18n="company_desc">
+            ทีมงานด้าน GRC / GFRC และงานปูนตกแต่งสำหรับงานสถาปัตยกรรม รับให้คำปรึกษา ผลิต และติดตั้งตามแบบโครงการ โดยเน้นความประณีต ความเหมาะสมกับหน้างาน และการตรวจสอบก่อนส่งมอบ
+          </p>
+
+          <div class="grid grid-cols-2 gap-4 mb-8">
+            <div class="bg-white/8 border border-white/10 rounded-[26px] p-6">
+              <div class="serif text-5xl font-black text-[#D6B15F]">15+</div>
+              <div class="font-bold text-white/70 mt-2" data-i18n="company_years">
+                ปีประสบการณ์
+              </div>
+            </div>
+
+            <div class="bg-white/8 border border-white/10 rounded-[26px] p-6">
+              <div class="serif text-5xl font-black text-[#D6B15F]">40+</div>
+              <div class="font-bold text-white/70 mt-2" data-i18n="company_projects">
+                โครงการที่ผ่านมา
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <a href="assets/company profile LuadLaiPoon.pdf"
+               download
+               class="btn-primary"
+               data-i18n="company_download">
+              ดาวน์โหลด Company Profile
+            </a>
+
+            <a href="#contact"
+               class="btn-line nav-go"
+               data-target="contact"
+               data-i18n="company_contact">
+              ปรึกษาฟรี
+            </a>
+          </div>
+        </div>
+
+        <div class="reveal-right">
+          <button type="button" class="image-preview block w-full h-[560px] rounded-[34px] overflow-hidden border border-white/10 shadow-2xl">
+            <img src="assets/ดูงาน.jpg"
+                 alt="Company Profile"
+                 class="w-full h-full object-cover"
+                 loading="lazy">
+          </button>
+        </div>
+
+      </div>
+    </section>
+    <!-- FAQ -->
+    <section id="faq" class="section bg-[#FBFAF7]">
+      <div class="container-x">
+
+        <div class="text-center max-w-4xl mx-auto mb-14 reveal">
+          <p class="eyebrow mb-5">FAQ</p>
+
+          <h2 class="serif text-5xl md:text-6xl font-black text-[#0F2A44] mb-7" data-i18n="faq_title">
+            คำถามที่พบบ่อย
+          </h2>
+
+          <p class="text-lg text-[#667085] leading-9" data-i18n="faq_desc">
+            คำถามเบื้องต้นเกี่ยวกับงาน GRC / GFRC การผลิต การติดตั้ง และการประเมินราคา
+          </p>
+        </div>
+
+        <div class="max-w-5xl mx-auto space-y-4">
+
+          <div class="faq-item card overflow-hidden reveal">
+            <button type="button" class="faq-btn w-full p-6 text-left flex items-center justify-between gap-4">
+              <span class="text-xl font-black text-[#0F2A44]" data-i18n="faq_1_q">GRC เหมาะกับงานประเภทไหน?</span>
+              <span class="faq-icon text-3xl text-[#B88A2E] font-black">+</span>
+            </button>
+            <div class="faq-content hidden px-6 pb-6">
+              <p class="text-[#667085] leading-8" data-i18n="faq_1_a">
+                เหมาะกับงานฟาซาด ผนังตกแต่ง บัว คิ้ว เสา งานลวดลาย งานวัด งานไทยประยุกต์ และงานสถาปัตยกรรมที่ต้องการน้ำหนักเบาและรายละเอียดคมชัด
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item card overflow-hidden reveal">
+            <button type="button" class="faq-btn w-full p-6 text-left flex items-center justify-between gap-4">
+              <span class="text-xl font-black text-[#0F2A44]" data-i18n="faq_2_q">ต้องมีแบบก่อนประเมินราคาไหม?</span>
+              <span class="faq-icon text-3xl text-[#B88A2E] font-black">+</span>
+            </button>
+            <div class="faq-content hidden px-6 pb-6">
+              <p class="text-[#667085] leading-8" data-i18n="faq_2_a">
+                ถ้ามีแบบ ขนาด หรือรูปตัวอย่าง จะช่วยให้ประเมินได้แม่นยำขึ้น แต่ถ้ายังไม่มีแบบ สามารถส่งรูปตัวอย่างหรือแนวทางที่ต้องการมาให้ปรึกษาเบื้องต้นได้ฟรี
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item card overflow-hidden reveal">
+            <button type="button" class="faq-btn w-full p-6 text-left flex items-center justify-between gap-4">
+              <span class="text-xl font-black text-[#0F2A44]" data-i18n="faq_3_q">รับผลิตพร้อมติดตั้งไหม?</span>
+              <span class="faq-icon text-3xl text-[#B88A2E] font-black">+</span>
+            </button>
+            <div class="faq-content hidden px-6 pb-6">
+              <p class="text-[#667085] leading-8" data-i18n="faq_3_a">
+                รับทั้งงานผลิตชิ้นงาน และงานผลิตพร้อมติดตั้ง โดยสามารถประเมินตามลักษณะงาน พื้นที่ติดตั้ง และรายละเอียดของโครงการ
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item card overflow-hidden reveal">
+            <button type="button" class="faq-btn w-full p-6 text-left flex items-center justify-between gap-4">
+              <span class="text-xl font-black text-[#0F2A44]" data-i18n="faq_4_q">GRC ต่างจากปูนหล่อทั่วไปอย่างไร?</span>
+              <span class="faq-icon text-3xl text-[#B88A2E] font-black">+</span>
+            </button>
+            <div class="faq-content hidden px-6 pb-6">
+              <p class="text-[#667085] leading-8" data-i18n="faq_4_a">
+                GRC ใช้ใยแก้วช่วยเสริมแรง ทำให้สามารถผลิตชิ้นงานที่บางและเบากว่า เหมาะกับงานตกแต่งอาคารที่ต้องการรายละเอียดและลดน้ำหนักเมื่อเทียบกับคอนกรีตหล่อทั่วไป
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section bg-[#0F2A44] text-white">
+      <div class="container-x grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+
+        <div class="reveal-left">
+          <p class="eyebrow mb-5">CONTACT</p>
+
+          <h2 class="serif text-5xl md:text-6xl font-black leading-tight mb-7" data-i18n="contact_title">
+            ปรึกษาฟรี / ขอประเมินราคา
+          </h2>
+
+          <p class="text-lg text-white/75 leading-9 mb-8" data-i18n="contact_desc">
+            ส่งแบบ รูปตัวอย่าง ขนาดพื้นที่ หรือรายละเอียดงานที่ต้องการ ทีมงานจะช่วยดูแนวทางและประเมินเบื้องต้นให้
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+
+  <a href="tel:0638370555" class="bg-white/8 border border-white/10 rounded-[26px] p-5 hover:bg-white/12 transition block">
+    <div class="text-[#D6B15F] font-black mb-2">PHONE</div>
+    <div class="text-2xl font-black">063-837-0555</div>
+  </a>
+
+  <a href="tel:0971847685" class="bg-white/8 border border-white/10 rounded-[26px] p-5 hover:bg-white/12 transition block">
+    <div class="text-[#D6B15F] font-black mb-2">PHONE</div>
+    <div class="text-2xl font-black">097-184-7685</div>
+  </a>
+
+  <a href="mailto:luadlaipoon_251@hotmail.com" class="bg-white/8 border border-white/10 rounded-[26px] p-5 hover:bg-white/12 transition block">
+    <div class="text-[#D6B15F] font-black mb-2">EMAIL</div>
+    <div class="text-xl font-black break-all">luadlaipoon_251@hotmail.com</div>
+  </a>
+
+  <div class="bg-white/8 border border-white/10 rounded-[26px] p-5">
+    <div class="text-[#D6B15F] font-black mb-2"data-i18n="hours_title">เวลาทำการ</div>
+    <div class="text-xl font-black"data-i18n="hours_text">จันทร์ - เสาร์<br>09:00 - 17:00 น.</div>
+  </div>
+
+</div>
+          <div class="rounded-[28px] overflow-hidden border border-white/10">
+  <iframe
+    title="Google Map Luad Lai Poon"
+    src="https://www.google.com/maps?q=บริษัท%20ลวดลายปูน%20จำกัด&hl=th&z=18&output=embed"
+    width="100%"
+    height="340"
+    style="border:0;"
+    allowfullscreen=""
+    loading="lazy">
+  </iframe>
+</div>
+        </div>
+
+        <div class="card p-7 md:p-9 bg-white text-[#172033] reveal-right">
+  <p class="eyebrow mb-3" data-i18n="quote_eyebrow">REQUEST A QUOTE</p>
+
+  <h3 class="serif text-4xl font-black text-[#0F2A44] mb-5" data-i18n="quote_title">
+    เริ่มประเมินราคางาน GRC
+  </h3>
+
+  <p class="text-[#172033]/70 leading-8 mb-7" data-i18n="quote_desc">
+    ส่งรูปแบบ ขนาดพื้นที่ หรือภาพหน้างานจริงให้ทีมงานช่วยประเมินเบื้องต้น
+    พร้อมแนะนำรูปแบบงานที่เหมาะสมผ่าน LINE
+  </p>
+
+  <div class="space-y-4 mb-8">
+    <div class="flex gap-4 items-start bg-[#F7F1E8] rounded-[22px] p-4">
+      <div class="w-10 h-10 rounded-full bg-[#B88A2E] text-white flex items-center justify-center font-bold shrink-0">
+        1
+      </div>
+      <div>
+        <h4 class="font-bold text-[#172033]" data-i18n="quote_step1_title">ส่งรูปหรือแบบตัวอย่าง</h4>
+        <p class="text-sm text-[#172033]/60" data-i18n="quote_step1_desc">แนบรูปหน้างาน แบบร่าง หรือ reference ที่ต้องการ</p>
+      </div>
+    </div>
+
+    <div class="flex gap-4 items-start bg-[#F7F1E8] rounded-[22px] p-4">
+      <div class="w-10 h-10 rounded-full bg-[#B88A2E] text-white flex items-center justify-center font-bold shrink-0">
+        2
+      </div>
+      <div>
+        <h4 class="font-bold text-[#172033]" data-i18n="quote_step2_title">แจ้งขนาดพื้นที่และจำนวน</h4>
+        <p class="text-sm text-[#172033]/60" data-i18n="quote_step2_desc">ระบุขนาดโดยประมาณ พื้นที่ติดตั้ง หรือจำนวนชิ้นงาน</p>
+      </div>
+    </div>
+
+    <div class="flex gap-4 items-start bg-[#F7F1E8] rounded-[22px] p-4">
+      <div class="w-10 h-10 rounded-full bg-[#B88A2E] text-white flex items-center justify-center font-bold shrink-0">
+        3
+      </div>
+      <div>
+        <h4 class="font-bold text-[#172033]" data-i18n="quote_step3_title">ทีมงานประเมินและติดต่อกลับ</h4>
+        <p class="text-sm text-[#172033]/60" data-i18n="quote_step3_desc">ช่วยประเมินราคาเบื้องต้นและแนะนำรายละเอียดงาน</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <a href="https://line.me/R/ti/p/@438rpxou"
+       target="_blank"
+       class="btn-line py-4 text-center text-lg" data-i18n="quote_line_btn">
+      ส่งรายละเอียดทาง LINE
+    </a>
+
+    <a href="tel:0638370555"
+       class="py-4 text-center text-lg rounded-full border border-[#B88A2E]/40 text-[#B88A2E] font-bold hover:bg-[#B88A2E] hover:text-white transition" data-i18n="quote_call_btn">
+      โทรปรึกษาฟรี
+    </a>
+  </div>
+
+  <p class="text-xs text-center text-[#172033]/45 mt-5" data-i18n="quote_note">
+    แนะนำให้แนบรูปหรือแบบ เพื่อให้ประเมินราคาได้แม่นยำขึ้น
+  </p>
+</div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+ <div class="border-t border-white/10 bg-[#071A2F]">
+  <div class="container-x py-8 grid grid-cols-1 md:grid-cols-5 gap-10 text-[#FAF7EF]">
+
+    <div>
+      <img src="assets/LOGO-removebg-preview.png" alt="LUAD LAI POON" class="h-32 mb-4 opacity-90">
+      <p class="text-sm text-[#FAF7EF]/70">
+        GRC / GFRC Specialist
+      </p>
+    </div>
+
+    <div class="justify-self-center">
+      <h4 class="text-base font-bold text-[#D6B77A] mb-3 mt-4" data-i18n="footer_contact_title">ติดต่อเรา</h4>
+      <p class="text-base text-[#FAF7EF]/70 leading-7" data-i18n="footer_address">
+        เลขที่ 2 ซอยกาญจนาภิเษก 13<br>
+        ถนนกาญจนาภิเษก<br>
+        แขวงสะพานสูง เขตสะพานสูง<br>
+        กรุงเทพมหานคร 10240
+      </p>
+    </div>
+
+    <div class="relative left-24">
+      <h4 class="text-base font-bold text-[#D6B77A] mb-3 mt-4"data-i18n="footer_contact_channel">ช่องทางติดต่อ</h4>
+      <p class="text-base text-[#FAF7EF]/70 leading-7"data-i18n="footer_channels">
+        โทร: 063-837-0555<br>
+        โทร: 097-184-7685<br>
+        Email: Luadlaipoon_2514@hotmail.com<br>
+        LINE: @LuadLaiPoon
+      </p>
+    </div>
+
+   <div class="relative left-28">
+      <h4 class="text-base font-bold text-[#D6B77A] mb-3 mt-4" data-i18n="footer_hours_title">เวลาทำการ</h4>
+      <p class="text-base text-[#FAF7EF]/70 leading-7" data-i18n="footer_hours">
+        จันทร์ - เสาร์<br>
+        09:00 - 17:00 น.
+      </p>
+    </div>
+
+
+<div class="relative -left-10">
+    <div>
+        <h4 class="text-base font-bold text-[#D6B77A] mb-3 text-center mt-3 relative -right-24" data-i18n="footer_follow">
+    ติดตามเรา
+</h4>
+
+        <div class=" w-[500px] overflow-hidden rounded-2xl  shadow-lg">
+            <div class="fb-page"
+                 data-href="https://www.facebook.com/200593597058997"
+                 data-tabs="timeline"
+                 data-width="500"
+                 data-height="155"
+                 data-small-header="false"
+                 data-adapt-container-width="false"
+                 data-hide-cover="false"
+                 data-show-facepile="false">
+            </div>
+        </div>
+    </div>
+</div>
+
+  </div>
+
+
+
+  <div class="border-t border-white/10">
+    <div class="container-x py-4 flex flex-col md:flex-row justify-between gap-2 text-xs text-[#FAF7EF]/45">
+      <p>© 2026 LUAD LAI POON. All rights reserved.</p>
+      <p>Architectural GRC / GFRC Decorative Works</p>
+    </div>
+  </div>
+</div>
+
+
+
+  <script>
+
+    
+
+
+    const LINE_URL = "https://line.me/R/ti/p/@yourlineid";
+
+    /* เอฟเฟคเลื่อน */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal, .reveal-left, .reveal-right").forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    /* เลื่อนเมนู */
+    document.querySelectorAll(".nav-go").forEach(link => {
+      link.addEventListener("click", function(e) {
+        const targetId = this.getAttribute("data-target");
+        const target = document.getElementById(targetId);
+
+        if (!target) return;
+
+        e.preventDefault();
+        window.scrollTo({
+          top: target.offsetTop - 90,
+          behavior: "smooth"
+        });
+      });
+    });
+
+    /* active menu + progress bar */
+    const sections = document.querySelectorAll("section[id]");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    function updateScroll() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      document.getElementById("scrollProgress").style.width = progress + "%";
+
+      let current = "home";
+
+      sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 140) {
+          current = section.id;
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.toggle("active", link.dataset.target === current);
+      });
+    }
+
+    window.addEventListener("scroll", updateScroll);
+    updateScroll();
+
+    /* Lightbox รูป เบลอหลัง */
+    const imageLightbox = document.getElementById("imageLightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    document.querySelectorAll(".image-preview").forEach(btn => {
+      btn.addEventListener("click", function() {
+        const img = this.querySelector("img");
+        if (!img) return;
+
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt || "";
+
+        imageLightbox.classList.remove("hidden");
+        imageLightbox.classList.add("flex");
+        document.body.style.overflow = "hidden";
+
+        setTimeout(() => {
+          lightboxImg.classList.remove("scale-95", "opacity-0");
+          lightboxImg.classList.add("scale-100", "opacity-100");
+        }, 20);
+      });
+    });
+
+    function closeLightbox() {
+      lightboxImg.classList.add("scale-95", "opacity-0");
+      lightboxImg.classList.remove("scale-100", "opacity-100");
+
+      setTimeout(() => {
+        imageLightbox.classList.add("hidden");
+        imageLightbox.classList.remove("flex");
+        lightboxImg.src = "";
+        document.body.style.overflow = "";
+      }, 180);
+    }
+
+    lightboxClose.addEventListener("click", closeLightbox);
+
+    imageLightbox.addEventListener("click", function(e) {
+      if (e.target === imageLightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    /* FAQ */
+    document.querySelectorAll(".faq-btn").forEach(btn => {
+      btn.addEventListener("click", function() {
+        const item = this.closest(".faq-item");
+        const content = item.querySelector(".faq-content");
+        const icon = item.querySelector(".faq-icon");
+
+        content.classList.toggle("hidden");
+        icon.textContent = content.classList.contains("hidden") ? "+" : "−";
+      });
+    });
+
+    
+
+const pageTransition = document.getElementById("pageTransition");
+
+document.querySelectorAll(".page-link").forEach(link => {
+  link.addEventListener("click", function(e) {
+    const href = this.getAttribute("href");
+
+    if (!pageTransition || !href) return;
+
+    pageTransition.classList.remove("active");
+    void pageTransition.offsetWidth;
+    pageTransition.classList.add("active");
+
+    // ถ้าเป็นลิงก์ในหน้าเดียวกัน เช่น #works ไม่ต้องกันการทำงานเดิม
+    if (href.startsWith("#")) return;
+
+    // ถ้าเป็นลิงก์ไปหน้าอื่น เช่น work-detail.html
+    e.preventDefault();
+
+    setTimeout(() => {
+      window.location.href = href;
+    }, 520);
+  });
+});
+
+    /* เปลี่ยนภาษา TH / EN */
+    const translations = {
+      th: {
+        nav_home: "หน้าแรก",
+        nav_grc: "GRC คืออะไร",
+        nav_features: "คุณสมบัติ",
+        nav_compare: "ความแตกต่าง",
+        nav_process: "ขั้นตอน",
+        nav_services: "บริการ",
+        nav_works: "ผลงาน",
+        nav_company: "Company Profile",
+        nav_contact: "ติดต่อ",
+        nav_quote: "ขอใบเสนอราคา",
+        nav_open:"จันทร์ - เสาร์<br> 09:00 - 17:00 น",
+
+        hero_eyebrow: "GLASS FIBER REINFORCED CONCRETE",
+        hero_title: "วัสดุคอนกรีตเสริมใยแก้วสำหรับงานสถาปัตยกรรม",
+        hero_desc_1: "GRC หรือ GFRC คือวัสดุคอนกรีตที่เสริมแรงด้วยใยแก้ว เหมาะสำหรับงานตกแต่งอาคารที่ต้องการความประณีต น้ำหนักเบากว่าคอนกรีตทั่วไป และสามารถขึ้นรูปเป็นลวดลายหรือชิ้นงานสถาปัตยกรรมได้หลากหลาย",
+        hero_desc_2: "จุดสำคัญของ GRC คือช่วยให้ชิ้นงานบางลง เบาลง แต่ยังคงรายละเอียดของผิวงานได้ดี จึงนิยมใช้กับฟาซาด ผนังตกแต่ง บัว คิ้ว เสา และงานออกแบบเฉพาะโครงการ",
+        hero_btn_learn: "อ่านต่อว่า GRC คืออะไร",
+        hero_btn_quote: "ปรึกษาฟรี / ขอประเมินราคา",
+        hero_tag_1: "น้ำหนักเบา",
+        hero_tag_2: "รายละเอียดคมชัด",
+        hero_tag_3: "ผลิตตามแบบ",
+        hero_tag_4: "เหมาะกับงานอาคาร",
+        hero_card_title: "งานตกแต่งอาคารที่เบาและละเอียดกว่า",
+        hero_card_desc: "เหมาะกับงานฟาซาด ผนังตกแต่ง และชิ้นงานสั่งผลิตตามแบบ",
+
+        grc_title: "GRC คืออะไร?",
+        grc_p1: "GRC หรือ Glass Fiber Reinforced Concrete คือคอนกรีตเสริมใยแก้วที่ถูกพัฒนาให้เหมาะกับงานสถาปัตยกรรม โดยใช้ใยแก้วช่วยเสริมแรงแทนการพึ่งพาเหล็กเสริมแบบงานคอนกรีตทั่วไป",
+        grc_p2: "ด้วยคุณสมบัติที่สามารถผลิตเป็นชิ้นงานบาง น้ำหนักเบา และเก็บรายละเอียดของแม่พิมพ์ได้ดี GRC จึงเหมาะกับงานตกแต่งอาคารที่ต้องการทั้งความสวยงามและความแม่นยำของรูปทรง",
+        grc_p3: "งานที่พบได้บ่อย เช่น แผงฟาซาด ผนังตกแต่ง บัว คิ้ว เสา กรอบช่องเปิด งานลวดลายไทย และชิ้นงานออกแบบเฉพาะสำหรับโครงการ",
+        grc_box_1_title: "เบากว่า",
+        grc_box_1_desc: "ลดภาระน้ำหนักของชิ้นงาน เหมาะกับงานติดตั้งบนอาคาร",
+        grc_box_2_title: "รายละเอียดดีกว่า",
+        grc_box_2_desc: "เก็บลวดลาย ผิวสัมผัส และรูปทรงจากแม่พิมพ์ได้คมชัด",
+
+        features_title: "คุณสมบัติเด่นของ GRC",
+        features_desc: "GRC ถูกเลือกใช้ในงานสถาปัตยกรรมเพราะสามารถตอบโจทย์ได้ทั้งด้านน้ำหนัก ความประณีตของรายละเอียด ความยืดหยุ่นในการออกแบบ และความเหมาะสมกับงานตกแต่งอาคาร",
+        feature_1_title: "Lightweight",
+        feature_1_desc: "ชิ้นงานสามารถออกแบบให้บางและเบากว่าคอนกรีตหล่อทั่วไป ช่วยลดภาระโครงสร้างและสะดวกต่อการติดตั้ง",
+        feature_2_title: "Fine Detail",
+        feature_2_desc: "เหมาะกับงานลวดลาย งานโค้ง งานบัว คิ้ว เสา และพื้นผิวพิเศษที่ต้องการรายละเอียดคมชัด",
+        feature_3_title: "Design Freedom",
+        feature_3_desc: "สามารถผลิตตามแบบเฉพาะของโครงการ รองรับรูปทรง ลวดลาย และขนาดที่หลากหลาย",
+        feature_4_title: "Fire Resistant",
+        feature_4_desc: " วัสดุไม่ลามไฟ เหมาะกับงานสถาปัตยกรรมที่ต้องการความปลอดภัย",
+
+        compare_title: "GRC ต่างจากปูนทั่วไปอย่างไร?",
+        compare_desc: "GRC ถูกออกแบบมาเพื่องานสถาปัตยกรรมโดยเฉพาะ จุดเด่นคือสามารถทำชิ้นงานให้บางและเบากว่า แต่ยังคงรายละเอียดของลวดลายและรูปทรงได้ดีกว่างานปูนหรือคอนกรีตหล่อทั่วไป",
+        compare_1_title: "น้ำหนักและความหนา",
+        compare_1_desc: "GRC สามารถผลิตเป็นชิ้นงานบางลงได้ จึงช่วยลดน้ำหนักเมื่อเทียบกับคอนกรีตหล่อทั่วไป เหมาะกับงานติดตั้งบนอาคาร",
+        compare_2_title: "รายละเอียดของลวดลาย",
+        compare_2_desc: "GRC เก็บรายละเอียดจากแม่พิมพ์ได้ดี เหมาะกับงานบัว คิ้ว เสา ผนังลาย งานโค้ง และงานที่ต้องการความประณีต",
+        compare_3_title: "ความยืดหยุ่นในการออกแบบ",
+        compare_3_desc: "สามารถผลิตตามแบบเฉพาะโครงการได้หลากหลาย ทั้งงานฟาซาด ผนังตกแต่ง งานลวดลาย และองค์ประกอบอาคาร",
+        image_hint: "กดที่รูปเพื่อดูภาพขนาดใหญ่",
+
+        process_title: "ขั้นตอนการผลิต GRC",
+        process_desc: "งาน GRC ที่ดีเริ่มจากการเข้าใจแบบ การเลือกวิธีผลิตที่เหมาะสม การควบคุมคุณภาพระหว่างผลิต และการตรวจสอบชิ้นงานก่อนส่งมอบ",
+        production_title: "จากแบบสู่ชิ้นงานจริง",
+        production_1: "ตรวจสอบแบบ ขนาด ลวดลาย รายละเอียดผิว และตำแหน่งติดตั้งของชิ้นงาน",
+        production_2: "เตรียมแม่พิมพ์ให้เหมาะกับรูปทรง ความละเอียด และผิวสัมผัสที่ต้องการ",
+        production_3: "ผลิตชิ้นงาน GRC โดยควบคุมความหนา น้ำหนัก และรายละเอียดของผิวงาน",
+        production_4: "บ่มชิ้นงาน ตรวจสอบคุณภาพ และเตรียมพร้อมสำหรับส่งมอบหรือติดตั้ง",
+        qc_title: "ตรวจสอบก่อนส่งมอบ",
+        qc_desc: "ก่อนส่งมอบ เราตรวจสอบทั้งขนาด รูปทรง ผิวงาน รายละเอียด และความพร้อมของชิ้นงาน เพื่อให้เหมาะกับการติดตั้งจริง",
+        qc_1_title: "ตรวจขนาดและรูปทรง",
+        qc_1_desc: "ตรวจสอบให้ใกล้เคียงกับแบบและตำแหน่งใช้งานจริง",
+        qc_2_title: "ตรวจผิวงานและรายละเอียด",
+        qc_2_desc: "ดูความเรียบร้อยของผิว ลวดลาย ขอบมุม และรอยต่อ",
+        qc_3_title: "เตรียมพร้อมก่อนติดตั้ง",
+        qc_3_desc: "ตรวจความพร้อมของชิ้นงานก่อนขนส่ง ส่งมอบ หรือเข้าหน้างาน",
+        qc_btn: "ปรึกษาเรื่องงาน GRC ฟรี",
+
+        install_title: "วิธีติดตั้งงาน GRC",
+        install_desc: "การติดตั้ง GRC ต้องดูทั้งน้ำหนักชิ้นงาน จุดยึด โครงสร้างรองรับ แนวระดับ และรอยต่อ เพื่อให้งานออกมาสวย เรียบร้อย และเหมาะกับหน้างานจริง",
+        install_1_title: "1. ตรวจสอบพื้นที่ติดตั้ง",
+        install_1_desc: "ตรวจแนว ระดับ ระยะ และโครงสร้างรองรับก่อนเริ่มงาน",
+        install_2_title: "2. กำหนดตำแหน่งยึด",
+        install_2_desc: "วางตำแหน่งยึด จุดต่อ และระยะเผื่อให้เหมาะกับชิ้นงานจริง",
+        install_3_title: "3. ติดตั้งและเก็บรายละเอียด",
+        install_3_desc: "ติดตั้งตามแนวที่กำหนด เก็บรอยต่อ และตรวจความเรียบร้อยก่อนส่งมอบ",
+
+        services_title: "บริการงาน GRC / GFRC",
+        services_desc: "รับผลิตและติดตั้งงาน GRC สำหรับงานสถาปัตยกรรม งานฟาซาด ผนังตกแต่ง บัว คิ้ว เสา งานลวดลาย และงานสั่งผลิตตามแบบโครงการ",
+        service_btn: "ขอใบเสนอราคา",
+
+        works_title: "ผลงานที่ผ่านมา",
+        works_desc: "ตัวอย่างงาน GRC / GFRC สำหรับงานฟาซาด ผนังตกแต่ง บัว คิ้ว เสา งานลวดลาย และงานสถาปัตยกรรมตามแบบโครงการ",
+        works_btn: "ขอใบเสนอราคา",
+        work_1_title:"บ้าน / อาคาร",
+        work_1_desc:"ผลงานตัวอย่างบ้านและอาคารในสไตล์ต่างๆ",
+        work_2_title:"แลนด์มาร์ค / สถานที่ท่องเที่ยว",
+        work_2_desc:"ผลงานตัวอย่างแลนมาร์คและสถานที่ท่องเที่ยวในประเทศไทย",
+        work_3_title:"โรงแรม / รีสอร์ท",
+        work_3_desc:"ผลงานตัวอย่างโรงแรมและรีสอร์ทที่เลือกใช้ GRC ตกแต่ง",
+        work_4_title:"งานวัด / ไทยประยุกต์",
+        work_4_desc:"ตัวอย่างผลงานวัดและอารามที่ใช้ GRC เพิ่มความสวยงามและลวดลายที่ชัดเจน",
+        work_5_title:"ลวดลาย / ภายใน",
+        work_5_desc:"งานลวดลาย งานประดับ และชิ้นงานที่ต้องการรายละเอียดสูงตามแบบเฉพาะ",
+        work_6_title:"งานสั่งผลิตพิเศษ",
+        work_6_desc:"ตัวอย่างงานสั่งทำพิเศษที่ต้องใช้ความละเอียดและตรงตามแบบ",
+        btn_quote: "ขอใบเสนอราคา",
+        btn_detail: "ดูรายละเอียด",
+
+        details_title: "รายละเอียดงานที่ให้บริการ",
+        details_desc: "เลือกประเภทงานให้เหมาะกับโครงการ พร้อมให้คำปรึกษาเบื้องต้น",
+        detail_facade_title: "งานฟาซาด GRC",
+        detail_facade_desc: "เหมาะสำหรับอาคารที่ต้องการผิวหน้าเบา แต่แข็งแรง",
+        detail_facade_1: "แผงตกแต่งภายนอกอาคาร",
+        detail_facade_2: "ทำลวดลายตามโครงการ",
+        detail_facade_3: "ผลิตตามแบบและขนาดหน้างาน",
+
+        detail_wall_title: "ผนังตกแต่ง GRC",
+        detail_wall_desc: "งานผนังตกแต่งช่วยเพิ่มมิติให้พื้นที่ ทั้งภายในและภายนอก สามารถทำเป็นลวดลาย พื้นผิว หรือแพทเทิร์นเฉพาะได้",
+        detail_wall_1: "ผนังลวดลาย / ผนัง Texture",
+        detail_wall_2: "งานตกแต่งภายในและภายนอก",
+        detail_wall_3: "รองรับงานสั่งผลิตพิเศษ",
+
+        detail_moulding_title: "บัว คิ้ว เสา และองค์ประกอบตกแต่ง",
+        detail_moulding_desc: "เหมาะกับงานที่ต้องการความละเอียดของรายละเอียด เช่น บัว คิ้ว กรอบช่องเปิด เสา และงานตกแต่งอาคาร",
+        detail_moulding_1: "บัว คิ้ว กรอบหน้าต่าง",
+        detail_moulding_2: "เสา / หัวเสา / ฐานเสา",
+        detail_moulding_3: "งานลวดลายละเอียด",
+
+        detail_thai_title: "งานวัด / ไทยประยุกต์",
+        detail_thai_desc: "งานลวดลายไทยและองค์ประกอบประดับอาคารที่ต้องการความละเอียดสูง สามารถผลิตตามแบบเฉพาะได้",
+        detail_thai_1: "งานลายไทย / งานประดับ",
+        detail_thai_2: "งานวัด ศาลา อาคารไทยประยุกต์",
+        detail_thai_3: "ผลิตตามแบบเฉพาะ",
+
+        detail_custom_title: "งานสั่งผลิตพิเศษ",
+        detail_custom_desc: "รองรับงานตามแบบสถาปนิก เจ้าของโครงการ หรือแบบเฉพาะพื้นที่ สามารถปรับรูปทรง ขนาด และรายละเอียดให้เหมาะกับงานจริง",
+        detail_custom_1: "ผลิตตามแบบ Drawing",
+        detail_custom_2: "งานรูปทรงเฉพาะ",
+        detail_custom_3: "ให้คำปรึกษาก่อนผลิต",
+
+        ll_title: "งานผลิตพร้อมติดตั้ง",
+        detail_install_desc: "ดูแลตั้งแต่ถอดแบบ ผลิตชิ้นงาน ขนส่ง และติดตั้งหน้างาน เพื่อให้งานเรียบร้อยและตรงตามแบบ",
+        detail_install_1: "วางแผนติดตั้งหน้างาน",
+        detail_install_2: "ตรวจแบบ ระดับ และรอยต่อ",
+        detail_install_3: "ตรวจจบก่อนส่งมอบ",
+
+
+        company_title: "LUAD LAI POON",
+        company_desc: "ทีมงานด้าน GRC / GFRC และงานปูนตกแต่งสำหรับงานสถาปัตยกรรม รับให้คำปรึกษา ผลิต และติดตั้งตามแบบโครงการ โดยเน้นความประณีต ความเหมาะสมกับหน้างาน และการตรวจสอบก่อนส่งมอบ",
+        company_years: "ปีประสบการณ์",
+        company_projects: "โครงการที่ผ่านมา",
+        company_download: "ดาวน์โหลด Company Profile",
+        company_contact: "ปรึกษาฟรี",
+
+        faq_title: "คำถามที่พบบ่อย",
+        faq_desc: "คำถามเบื้องต้นเกี่ยวกับงาน GRC / GFRC การผลิต การติดตั้ง และการประเมินราคา",
+        faq_1_q: "GRC เหมาะกับงานประเภทไหน?",
+        faq_1_a: "เหมาะกับงานฟาซาด ผนังตกแต่ง บัว คิ้ว เสา งานลวดลาย งานวัด งานไทยประยุกต์ และงานสถาปัตยกรรมที่ต้องการน้ำหนักเบาและรายละเอียดคมชัด",
+        faq_2_q: "ต้องมีแบบก่อนประเมินราคาไหม?",
+        faq_2_a: "ถ้ามีแบบ ขนาด หรือรูปตัวอย่าง จะช่วยให้ประเมินได้แม่นยำขึ้น แต่ถ้ายังไม่มีแบบ สามารถส่งรูปตัวอย่างหรือแนวทางที่ต้องการมาให้ปรึกษาเบื้องต้นได้ฟรี",
+        faq_3_q: "รับผลิตพร้อมติดตั้งไหม?",
+        faq_3_a: "รับทั้งงานผลิตชิ้นงาน และงานผลิตพร้อมติดตั้ง โดยสามารถประเมินตามลักษณะงาน พื้นที่ติดตั้ง และรายละเอียดของโครงการ",
+        faq_4_q: "GRC ต่างจากปูนหล่อทั่วไปอย่างไร?",
+        faq_4_a: "GRC ใช้ใยแก้วช่วยเสริมแรง ทำให้สามารถผลิตชิ้นงานที่บางและเบากว่า เหมาะกับงานตกแต่งอาคารที่ต้องการรายละเอียดและลดน้ำหนักเมื่อเทียบกับคอนกรีตหล่อทั่วไป",
+
+        contact_title: "ปรึกษาฟรี / ขอประเมินราคา",
+        contact_desc: "ส่งแบบ รูปตัวอย่าง ขนาดพื้นที่ หรือรายละเอียดงานที่ต้องการ ทีมงานจะช่วยดูแนวทางและประเมินเบื้องต้นให้",
+        hours_title: "เวลาทำการ",
+        hours_text: "จันทร์ - เสาร์<br>09:00 - 17:00 น.",
+       
+        quote_eyebrow: "REQUEST A QUOTE",
+        quote_title: "เริ่มประเมินราคางาน GRC",
+        quote_desc: "ส่งรูปแบบ ขนาดพื้นที่ หรือภาพหน้างานจริงให้ทีมงานช่วยประเมินเบื้องต้น พร้อมแนะนำรูปแบบงานที่เหมาะสมผ่าน LINE",
+        quote_step1_title: "ส่งรูปหรือแบบตัวอย่าง",
+        quote_step1_desc: "แนบรูปหน้างาน แบบร่าง หรือ reference ที่ต้องการ",
+        quote_step2_title: "แจ้งขนาดพื้นที่และจำนวน",
+        quote_step2_desc: "ระบุขนาดโดยประมาณ พื้นที่ติดตั้ง หรือจำนวนชิ้นงาน",
+        quote_step3_title: "ทีมงานประเมินและติดต่อกลับ",
+        quote_step3_desc: "ช่วยประเมินราคาเบื้องต้นและแนะนำรายละเอียดงาน",
+        quote_line_btn: "ส่งรายละเอียดทาง LINE",
+        quote_call_btn: "โทรปรึกษาฟรี",
+        quote_note: "แนะนำให้แนบรูปหรือแบบ เพื่อให้ประเมินราคาได้แม่นยำขึ้น",
+
+        footer_contact_title: "ติดต่อเรา",
+        footer_address: "เลขที่ 2 ซอยกาญจนาภิเษก 13<br>ถนนกาญจนาภิเษก<br>แขวงสะพานสูง เขตสะพานสูง<br>กรุงเทพมหานคร 10240",
+        footer_contact_channel: "ช่องทางติดต่อ",
+        footer_channels: "โทร: 063-837-0555<br>โทร: 097-184-7685<br>Email: luadlaipoon_2514@hotmail.com<br>LINE: @LuadLaiPoon",
+        footer_hours_title: "เวลาทำการ",
+        footer_hours: "จันทร์ - เสาร์<br>09:00 - 17:00 น.",
+        footer_follow: "ติดตามเรา",
+      },
+
+      en: {
+        nav_home: "Home",
+        nav_grc: "What is GRC",
+        nav_features: "Features",
+        nav_compare: "Comparison",
+        nav_process: "Process",
+        nav_services: "Services",
+        nav_works: "Works",
+        nav_company: "Company Profile",
+        nav_contact: "Contact",
+        nav_quote: "Request Quote",
+        nav_open: "Mon - Sat<br>09:00 - 17:00",
+
+        hero_eyebrow: "GLASS FIBER REINFORCED CONCRETE",
+        hero_title: "Glass fiber reinforced concrete for architectural works",
+        hero_desc_1: "GRC or GFRC is a concrete material reinforced with glass fibers. It is suitable for architectural decoration that requires refined details, lighter weight than conventional concrete, and flexible forms.",
+        hero_desc_2: "The key benefit of GRC is that it can be produced thinner and lighter while preserving surface detail, making it suitable for facades, decorative walls, mouldings, columns, and custom project elements.",
+        hero_btn_learn: "Learn what GRC is",
+        hero_btn_quote: "Free consultation / Estimate",
+        hero_tag_1: "Lightweight",
+        hero_tag_2: "Sharp details",
+        hero_tag_3: "Custom made",
+        hero_tag_4: "Architectural use",
+        hero_card_title: "Lighter and more detailed architectural elements",
+        hero_card_desc: "Suitable for facades, decorative walls, and custom-made components",
+
+        grc_title: "What is GRC?",
+        grc_p1: "GRC, or Glass Fiber Reinforced Concrete, is a concrete material developed for architectural applications by using glass fibers to reinforce the matrix instead of relying on conventional steel reinforcement.",
+        grc_p2: "Because it can be produced as thinner, lighter components while capturing mould details well, GRC is suitable for decorative building works that require both appearance and dimensional accuracy.",
+        grc_p3: "Common applications include facade panels, decorative walls, mouldings, columns, opening frames, Thai patterns, and custom architectural components.",
+        grc_box_1_title: "Lighter",
+        grc_box_1_desc: "Reduces component weight and supports installation on buildings.",
+        grc_box_2_title: "Finer Detail",
+        grc_box_2_desc: "Captures patterns, textures, and forms from the mould clearly.",
+
+        features_title: "Key Advantages of GRC",
+        features_desc: "GRC is selected for architectural work because it balances weight, refined details, design flexibility, and suitability for decorative building applications.",
+        feature_1_title: "Lightweight",
+        feature_1_desc: "Components can be designed thinner and lighter than conventional cast concrete, reducing structural load and supporting installation.",
+        feature_2_title: "Fine Detail",
+        feature_2_desc: "Suitable for detailed patterns, curves, mouldings, columns, and special surface textures.",
+        feature_3_title: "Design Freedom",
+        feature_3_desc: "Can be custom produced for project-specific forms, patterns, and dimensions.",
+        feature_4_title: "Fire Resistant",
+        feature_4_desc: "Non-combustible material suitable for architectural applications that require safety.",
+        compare_title: "How is GRC different from conventional concrete?",
+        compare_desc: "GRC is designed specifically for architectural applications. It can be made thinner and lighter while maintaining pattern and form details better than conventional cast concrete.",
+        compare_1_title: "Weight and Thickness",
+        compare_1_desc: "GRC can be produced thinner, helping reduce weight compared with conventional cast concrete and supporting building installation.",
+        compare_2_title: "Pattern Detail",
+        compare_2_desc: "GRC captures mould details well, making it suitable for mouldings, columns, patterned walls, curved forms, and refined work.",
+        compare_3_title: "Design Flexibility",
+        compare_3_desc: "It supports custom project designs including facades, decorative walls, patterns, and building elements.",
+        image_hint: "Click image to enlarge",
+
+        process_title: "GRC Production Process",
+        process_desc: "Good GRC work starts from understanding the drawings, choosing the right production method, controlling quality during production, and inspecting components before delivery.",
+        production_title: "From drawing to finished component",
+        production_1: "Review drawings, dimensions, patterns, surface details, and installation positions.",
+        production_2: "Prepare moulds suitable for the required form, detail, and surface finish.",
+        production_3: "Produce GRC components while controlling thickness, weight, and surface details.",
+        production_4: "Cure, inspect, and prepare components for delivery or installation.",
+        qc_title: "Quality Check Before Handover",
+        qc_desc: "Before handover, we inspect dimensions, shape, surface, details, and readiness of components for actual installation.",
+        qc_1_title: "Check size and shape",
+        qc_1_desc: "Check consistency with drawings and actual use positions.",
+        qc_2_title: "Check surface and details",
+        qc_2_desc: "Inspect surface finish, patterns, edges, corners, and joints.",
+        qc_3_title: "Prepare before installation",
+        qc_3_desc: "Check component readiness before transport, handover, or site installation.",
+        qc_btn: "Free GRC consultation",
+
+        install_title: "GRC Installation Method",
+        install_desc: "GRC installation requires checking component weight, fixing points, support structure, alignment, levels, and joints to achieve a neat and site-suitable result.",
+        install_1_title: "1. Inspect installation area",
+        install_1_desc: "Check alignment, levels, dimensions, and support structure before starting.",
+        install_2_title: "2. Define fixing positions",
+        install_2_desc: "Plan fixing points, joints, and tolerances according to the actual components.",
+        install_3_title: "3. Install and finish details",
+        install_3_desc: "Install according to layout, finish joints, and inspect before handover.",
+
+        services_title: "GRC / GFRC Services",
+        services_desc: "We provide GRC production and installation for architectural works, facades, decorative walls, mouldings, columns, patterned works, and custom-made project components.",
+        service_btn: "Request Quote",
+
+        works_title: "Selected Works",
+        works_desc: "Examples of GRC / GFRC works for facades, decorative walls, mouldings, columns, patterned works, and architectural project components.",
+        works_btn: "Request Quote",
+        work_1_title:"House / Building",
+        work_1_desc:"Examples of houses and buildings in various styles",
+        work_2_title:"Landmark / Tourist Attraction",
+        work_2_desc:"Examples of landmarks and tourist attractions in Thailand",
+        work_3_title:"Hotel/Resort",
+        work_3_desc:"Examples of hotels and resorts that have chosen to use GRC for decoration",
+        work_4_title:"Temple fair / Thai applied art",
+        work_4_desc:"Examples of temple and monastery works that use GRC to enhance beauty and create clearer patterns",
+        work_5_title:"Pattern/interior",
+        work_5_desc:"Decorative patterns, ornamentation, and highly detailed custom-made pieces",
+        work_6_title:"Special production orders",
+        work_6_desc:"Examples of custom-made work requiring high precision and adherence to specifications",
+        btn_quote: "Request Quote",
+        btn_detail: "View Details",
+
+        details_title: "Service Details",
+        details_desc: "Choose the right GRC solution for your project with initial consultation.",
+        detail_facade_title: "GRC Facade",
+        detail_facade_desc: "Suitable for exterior building facades that require lightweight and durable surfaces.",
+        detail_facade_1: "Exterior decorative panels",
+        detail_facade_2: "Custom patterns for each project",
+        detail_facade_3: "Made to drawings and site dimensions",
+
+        detail_wall_title: "Decorative GRC Wall",
+        detail_wall_desc: "Decorative wall panels add dimension to both interior and exterior spaces, with custom patterns, textures and surface designs.",
+        detail_wall_1: "Patterned walls / textured walls",
+        detail_wall_2: "Interior and exterior decoration",
+        detail_wall_3: "Custom-made production available",
+
+        detail_moulding_title: "Mouldings, Columns and Decorative Elements",
+        detail_moulding_desc: "Ideal for detailed architectural elements such as mouldings, cornices, window frames, columns and decorative building components.",
+        detail_moulding_1: "Mouldings, cornices and window frames",
+        detail_moulding_2: "Columns / capitals / bases",
+        detail_moulding_3: "Fine decorative details",
+
+        detail_thai_title: "Thai Architectural Works",
+        detail_thai_desc: "Thai-style decorative elements and architectural components that require high detail, made according to custom designs.",
+        detail_thai_1: "Thai patterns / decorative elements",
+        detail_thai_2: "Temples, pavilions and Thai-style buildings",
+        detail_thai_3: "Made to custom designs",
+
+        detail_custom_title: "Custom-Made Production",
+        detail_custom_desc: "Made-to-order GRC works based on architectural drawings, project owner requirements or site-specific designs, with adjustable shapes, sizes and details.",
+        detail_custom_1: "Made according to drawings",
+        detail_custom_2: "Custom shapes and forms",
+        detail_custom_3: "Consultation before production",
+
+         detail_install_title: "Production and Installation",
+         detail_install_desc: "Complete service from shop drawings and production to delivery and on-site installation, ensuring the work is accurate and properly finished.",
+         detail_install_1: "On-site installation planning",
+         detail_install_2: "Drawing, level and joint inspection",
+         detail_install_3: "Final inspection before handover",
+
+        company_title: "LUAD LAI POON",
+        company_desc: "A GRC / GFRC and decorative concrete team for architectural works, providing consultation, custom production, and installation with attention to craftsmanship, site suitability, and final inspection.",
+        company_years: "Years Experience",
+        company_projects: "Completed Projects",
+        company_download: "Download Company Profile",
+        company_contact: "Free Consultation",
+
+        faq_title: "Frequently Asked Questions",
+        faq_desc: "Basic questions about GRC / GFRC, production, installation, and quotation.",
+        faq_1_q: "What type of work is GRC suitable for?",
+        faq_1_a: "GRC is suitable for facades, decorative walls, mouldings, columns, patterns, Thai architectural works, and architectural elements that require lightweight components and sharp details.",
+        faq_2_q: "Do I need drawings for quotation?",
+        faq_2_a: "Drawings, dimensions, or reference images help us estimate more accurately. If you do not have drawings yet, you can send references for a free initial consultation.",
+        faq_3_q: "Do you provide production and installation?",
+        faq_3_a: "Yes. We provide both production-only and production-with-installation services depending on project requirements, site conditions, and work details.",
+        faq_4_q: "How is GRC different from conventional concrete?",
+        faq_4_a: "GRC uses glass fibers to reinforce the material, allowing thinner and lighter components suitable for decorative architectural work with detailed forms.",
+
+        contact_title: "Free Consultation / Estimate",
+        contact_desc: "Send drawings, reference images, dimensions, or project details. Our team will help review and provide an initial estimate.",
+        hours_title: "business hours",
+        hours_text: "Monday - Saturday<br>09:00 - 17:00",
+        
+        quote_eyebrow: "REQUEST A QUOTE",
+        quote_title: "Start Your GRC Project Estimate",
+        quote_desc: "Send drawings, area size, or site photos to our team for an initial estimate and suitable design recommendations via LINE.",
+        quote_step1_title: "Send Photos or References",
+        quote_step1_desc: "Attach site photos, sketches, drawings, or reference images.",
+        quote_step2_title: "Provide Size and Quantity",
+        quote_step2_desc: "Share the approximate dimensions, installation area, or required quantity.",
+        quote_step3_title: "Our Team Will Estimate and Reply",
+        quote_step3_desc: "We will provide an initial estimate and recommend suitable project details.",
+        quote_line_btn: "Send Details via LINE",
+        quote_call_btn: "Call for Free Consultation",
+        quote_note: "We recommend attaching photos or drawings for a more accurate estimate.",
+
+
+        footer_contact_title: "Contact Us",
+        footer_address: "No. 2, Soi Kanchanaphisek 13<br>Kanchanaphisek Road<br>Saphan Sung Subdistrict, Saphan Sung District<br>Bangkok 10240",
+        footer_contact_channel: "Contact Channels",
+        footer_channels: "Tel: 063-837-0555<br>Tel: 097-184-7685<br>Email: luadlaipoon_2514@hotmail.com<br>LINE: @LuadLaiPoon",
+        footer_hours_title: "Business Hours",
+        footer_hours: "Monday - Saturday<br>09:00 - 17:00",
+        footer_follow: "Follow us",
+      }
+    };
+
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      localStorage.setItem("siteLang", lang);
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (translations[lang] && translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+
+    setLanguage(localStorage.getItem("siteLang") || "th");
+  </script>
+
+   <script>
+  const menuBtn = document.getElementById("menuBtn");
+  const mobileMenu = document.getElementById("mobileMenu");
+
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener("click", function () {
+      mobileMenu.classList.toggle("hidden");
+    });
+  }
+</script>
+
+<div id="fb-root"></div>
+
+<script async defer crossorigin="anonymous"
+src="https://connect.facebook.net/th_TH/sdk.js#xfbml=1&version=v23.0">
+</script>
+
+</body>
+</html>

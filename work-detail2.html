@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="รูป.style/LOGO-removebg-preview (3).png">
+
+  <title>รายละเอียดงาน GRC | LUAD LAI POON</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700;800;900&family=Noto+Serif+Thai:wght@600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0F2A44;
+      --navy-dark: #071827;
+      --gold: #B88A2E;
+      --soft: #FBFAF7;
+      --text: #172033;
+      --muted: #667085;
+      --line: rgba(15,42,68,.13);
+      --green: #06C755;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Noto Sans Thai", sans-serif;
+      color: var(--text);
+      background: var(--soft);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: "Playfair Display", "Noto Serif Thai", serif;
+      letter-spacing: -0.035em;
+    }
+
+    .container-x {
+      width: min(1500px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 86px 0;
+      position: relative;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-weight: 900;
+      letter-spacing: .22em;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .card {
+      background: rgba(255,255,255,.78);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: 0 24px 70px rgba(15,42,68,.08);
+      backdrop-filter: blur(14px);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 14px 26px;
+      background: var(--gold);
+      color: #fff;
+      font-weight: 900;
+      text-decoration: none;
+      transition: .25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: #9F7625;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 13px 25px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.75);
+      color: var(--navy);
+      font-weight: 900;
+      text-decoration: none;
+      transition: .25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      color: var(--gold);
+    }
+
+    .nav-link {
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 17px;
+      text-decoration: none;
+      transition: .25s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover { color: var(--gold); }
+
+    .lang-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--navy);
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .reveal,
+    .reveal-left,
+    .reveal-right {
+      opacity: 0;
+      transition: .85s ease;
+    }
+
+    .reveal { transform: translateY(34px); }
+    .reveal-left { transform: translateX(-42px); }
+    .reveal-right { transform: translateX(42px); }
+
+    .reveal.show,
+    .reveal-left.show,
+    .reveal-right.show {
+      opacity: 1;
+      transform: translate(0,0);
+    }
+
+    .image-preview {
+      cursor: zoom-in;
+    }
+
+    .image-preview img {
+      transition: .55s ease;
+    }
+
+    .image-preview:hover img {
+      transform: scale(1.055);
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--gold);
+      z-index: 99999;
+    }
+
+    @media (max-width: 1180px) {
+      .desktop-nav { display: none !important; }
+    }
+
+    @media (max-width: 768px) {
+      .section { padding: 72px 0; }
+    }
+
+   .btn-line{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:48px;
+  padding:0 34px;
+  background:#06C755;
+  color:white;
+  border-radius:999px;
+  font-weight:900;
+  text-decoration:none;
+  transition:.25s ease;
+}
+
+
+  </style>
+</head>
+
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- HEADER -->
+  <header class="fixed top-0 left-0 right-0 z-[5000] bg-[#FBFAF7]/92 backdrop-blur-xl border-b border-[#0F2A44]/10">
+    <div class="container-x h-[82px] flex items-center gap-5">
+
+      <a href="M340i.html#home" class="flex items-center gap-3 shrink-0">
+        <img src="assets/LOGO-removebg-preview.png" alt="LUAD LAI POON" class="w-16 h-16 object-contain">
+        <div class="hidden sm:block">
+          <div class="serif text-[#0F2A44] text-xl font-black leading-none tracking-wide">
+            LUAD LAI POON
+          </div>
+          <div class="text-xs text-[#667085] font-bold mt-1">
+            GRC / GFRC Specialist
+          </div>
+        </div>
+      </a>
+
+      <nav class="desktop-nav flex items-center justify-center gap-7 flex-1">
+        <a href="M340i.html#home" class="nav-link" data-i18n="nav_home">หน้าแรก</a>
+        <a href="M340i.html#grc" class="nav-link" data-i18n="nav_grc">GRC คืออะไร</a>
+        <a href="M340i.html#features" class="nav-link" data-i18n="nav_features">คุณสมบัติ</a>
+        <a href="M340i.html#process" class="nav-link" data-i18n="nav_process">ขั้นตอน</a>
+        <!-- <a href="M340i.html#works" class="nav-link" data-i18n="nav_works">ผลงาน</a> -->
+        <a href="M340i.html#contact" class="nav-link" data-i18n="nav_contact">ติดต่อ</a>
+      </nav>
+
+      <div class="flex items-center gap-3 ml-auto shrink-0">
+  <div class="hidden"></div>
+
+  <div class="flex items-center gap-3 ml-auto shrink-0">
+        <div class="hidden sm:flex bg-[#F3F0EA] rounded-full p-1">
+          <button type="button" class="lang-btn active" data-lang="th">TH</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+  <a href="https://line.me/R/ti/p/%40438rpxou"
+     target="_blank"
+     rel="noopener"
+     class="btn-line">
+    LINE
+  </a>
+
+  <a href="M340i.html#contact"
+     class="hidden md:inline-flex btn-primary nav-go"
+     data-target="contact"
+     data-i18n="nav_quote">
+    ขอใบเสนอราคา
+  </a>
+
+<!-- เบอร์ + เวลาทำการ -->
+  <div class="hidden xl:flex items-center gap-3 text-sm font-bold text-[#0F2A44] whitespace-nowrap shrink-0">
+
+    <span class="w-px h-9 bg-[#0F2A44]/15"></span>
+
+    <div class="leading-relaxed">
+      <a href="tel:0638370555" class="block hover:text-[#B88A2E] transition">
+        ☎ 063-837-0555
+      </a>
+      <a href="tel:0971847685" class="block hover:text-[#B88A2E] transition">
+        ☎ 097-184-7685
+      </a>
+    </div>
+
+    <span class="w-px h-9 bg-[#0F2A44]/15"></span>
+
+    <div class="leading-relaxed text-[#B88A2E]" data-i18n="nav_open">
+      จันทร์ - เสาร์<br>
+      09:00 - 17:00 น.
+    </div>
+
+  </div>
+
+    </div>
+
+       
+
+  </div>
+
+    </div>
+  </header>
+
+  <main>
+  <section id="work-detail" class="pt-[145px] pb-20 bg-[#FBFAF7] relative overflow-hidden">
+    <div class="container-x">
+
+      <!-- TITLE -->
+      <div class="text-center max-w-4xl mx-auto mb-12 reveal">
+        <p class="eyebrow mb-4">PROJECT DETAIL</p>
+
+        <h1 class="serif text-5xl md:text-7xl font-black text-[#0F2A44] leading-tight mb-5" data-i18n="project_mall_title">
+          ตัวอย่างผลงานแลนด์มาร์คและสถานที่ท่องเที่ยว
+        </h1>
+
+        <div class="w-10 h-[1px] bg-[#B88A2E] mx-auto mb-5"></div>
+
+        <p class="text-lg text-[#172033] leading-9" data-i18n="project_mall_desc">
+          ตัวอย่างผลงานแลนด์มาร์คและสถานที่ท่องเที่ยวที่ใช้ GRC 4 รูปแบบที่ออกแบบแตกต่างกันและทั้งหมดเป็นงานชิ้นเดียว
+          โดยเน้นที่ความแข็งแรง ความประณีต และความเหมาะสมกับการใช้งานจริง
+        </p>
+      </div>
+
+      <!-- 3 CARDS -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+        <!-- CARD 1 -->
+        <article class="card p-7 reveal">
+          <div class="text-center mb-6">
+            <div class="serif text-5xl font-black text-[#B88A2E] mb-2">01</div>
+            <h2 class="serif text-3xl font-black text-[#0F2A44] mb-3"  data-i18n="project_landmark_1_title">
+              ซุ้มประตูเฉลิมพระเกียรติ ๗๒ พรรษาฯ
+            </h2>
+            <div class="w-8 h-[1px] bg-[#B88A2E] mx-auto mb-4"></div>
+            <p class="text-[#667085] leading-8" data-i18n="project_landmark_1_desc">
+              ซุ้มประตูเฉลิมพระเกียรติ ๗๒ พรรษาฯ ที่ใช้วัสดุเป็นGRCทั้งหมดทั้งหัวและท้าย
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-8">
+            <button class="image-preview h-[170px] rounded-[16px] overflow-hidden">
+              <img src="assets/สวยสุดๆ.jpg" class="w-full h-full object-cover" alt="">
+            </button>
+            <button class="image-preview h-[170px] rounded-[16px] overflow-hidden">
+              <img src="assets/สวยมาก.jpg" class="w-full h-full object-cover" alt="">
+            </button>
+            <button class="image-preview h-[170px] rounded-[16px] overflow-hidden">
+              <img src="assets/tyu.jpg" class="w-full h-full object-cover" alt="">
+            </button>
+            <button class="image-preview h-[170px] rounded-[16px] overflow-hidden">
+              <img src="assets/az.jpg" class="w-full h-full object-cover" alt="">
+            </button>
+          </div>
+
+          <h3 class="text-center font-black text-[#B88A2E] mb-5" data-i18n="project_highlight_title">
+            จุดเด่นของงาน
+          </h3>
+
+          <div class="space-y-3 text-[#172033] leading-8 mb-8">
+            <p data-i18n="project_landmark_1_point1">น้ำหนักเบากว่าคอนกรีตทั่วไป</p>
+            <p data-i18n="project_landmark_1_point2">รายละเอียดคมชัด สวยงามตามแบบ</p>
+            <p data-i18n="project_landmark_1_point3">ทนต่อสภาพอากาศ ใช้งานได้ระยะยาว</p>
+          </div>
+
+          <!-- <div class="text-center">
+            <a href="#contact" class="btn-outline nav-go" data-target="contact" data-i18n="see_more">
+              ดูรูปเพิ่มเติม
+            </a>
+          </div> -->
+        </article>
+
+        <!-- CARD 2 -->
+        <article class="card p-7 reveal">
+          <div class="text-center mb-6">
+            <div class="serif text-5xl font-black text-[#B88A2E] mb-2">02</div>
+            <h2 class="serif text-3xl font-black text-[#0F2A44] mb-3"  data-i18n="project_landmark_2_title">
+              Tiffany Show Pattaya
+            </h2>
+            <div class="w-8 h-[1px] bg-[#B88A2E] mx-auto mb-4"></div>
+            <p class="text-[#667085] leading-8" data-i18n="project_landmark_2_desc">
+               งาน GRC สำหรับยกระดับภาพลักษณ์อาคาร ด้วยองค์ประกอบตกแต่งภายนอกที่ช่วยเพิ่มมิติ ความหรูหรา
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-8">
+            <button class="image-preview h-[170px] rounded-[16px] overflow-hidden">
+              <img src="assets/frs.jpg" class="w-full h-full object-cover" alt="">
+            </button>
+            <button class="image-preview h-[170px] rounded-[16px] overflow-hidden">
+              <img src="assets/iui.jpg" class="w-full h-full object-cover" alt="">
+            </button>
+            <button class="image-preview h-[170px] rounded-[16px] overflow-hidden">
+              <img src="assets/kfc.jpg" class="w-full h-full object-cover" alt="">
+            </button>
+            <button class="image-preview h-[170px] rounded-[16px] overflow-hidden">
+              <img src="assets/mam.jpg" class="w-full h-full object-cover" alt="">
+            </button>
+          </div>
+
+          <h3 class="text-center font-black text-[#B88A2E] mb-5" data-i18n="project_highlight_title">
+            จุดเด่นของงาน
+          </h3>
+
+          <div class="space-y-3 text-[#172033] leading-8 mb-8">
+            <p data-i18n="project_landmark_2_point1">บัวรอบอาคารและแนวคิ้วตกแต่ง</p>
+            <p data-i18n="project_landmark_2_point2">เสาและกรอบช่องเปิดสไตล์คลาสสิก</p>
+            <p data-i18n="project_landmark_2_point3">รายละเอียดตกแต่งบริเวณ façade</p>
+          </div>
+
+          <!-- <div class="text-center">
+            <a href="#contact" class="btn-outline nav-go" data-target="contact" data-i18n="see_more">
+              ดูรูปเพิ่มเติม
+            </a>
+          </div> -->
+        </article>
+
+        <!-- CARD 3 -->
+        <article class="card p-7 reveal">
+          <div class="text-center mb-6">
+            <div class="serif text-5xl font-black text-[#B88A2E] mb-2">03</div>
+            <h2 class="serif text-3xl font-black text-[#0F2A44] mb-3" data-i18n="project_landmark_3_title">
+              Siam Amazing Park
+            </h2>
+            <div class="w-8 h-[1px] bg-[#B88A2E] mx-auto mb-4"></div>
+            <p class="text-[#667085] leading-8" data-i18n="project_landmark_3_desc">
+              สำหรับอาคารเชิงพาณิชย์และพื้นที่โครงการขนาดใหญ่ เน้นความต่อเนื่องของลวดลายและความสอดคล้องกับภาพรวมสถาปัตยกรรม
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-8">
+            <button class="image-preview h-[170px] rounded-[16px] overflow-hidden">
+              <img src="assets/ew.jpg" class="w-full h-full object-cover" alt="">
+            </button>
+            <button class="image-preview h-[170px] rounded-[16px] overflow-hidden">
+              <img src="assets/gf.jpg" class="w-full h-full object-cover" alt="">
+            </button>
+            <button class="image-preview h-[170px] rounded-[16px] overflow-hidden">
+              <img src="assets/to.jpg" class="w-full h-full object-cover" alt="">
+            </button>
+            <button class="image-preview h-[170px] rounded-[16px] overflow-hidden">
+              <img src="assets/vg.jpg" class="w-full h-full object-cover" alt="">
+            </button>
+          </div>
+
+          <h3 class="text-center font-black text-[#B88A2E] mb-5" data-i18n="project_highlight_title">
+            จุดเด่นของงาน
+          </h3>
+
+          <div class="space-y-3 text-[#172033] leading-8 mb-8">
+            <p data-i18n="project_landmark_3_point1">ผนังและกรอบช่องเปิดภายนอก</p>
+            <p data-i18n="project_landmark_3_point2">แนวบัวและคิ้วตกแต่งอาคาร</p>
+            <p data-i18n="project_landmark_3_point3">ชิ้นงาน façade ตามรูปแบบโครงการ</p>
+          </div>
+
+          <!-- <div class="text-center">
+            <a href="#contact" class="btn-outline nav-go" data-target="contact" data-i18n="see_more">
+              ดูรูปเพิ่มเติม
+            </a>
+          </div> -->
+        </article>
+
+
+                  <!-- CARD 4 -->
+        <article class="card p-7 reveal">
+          <div class="text-center mb-6">
+            <div class="serif text-5xl font-black text-[#B88A2E] mb-2">04</div>
+            <h2 class="serif text-3xl font-black text-[#0F2A44] mb-3" data-i18n="project_landmark_4_title">
+              Phothalai Bangkok
+            </h2>
+            <div class="w-8 h-[1px] bg-[#B88A2E] mx-auto mb-4"></div>
+            <p class="text-[#667085] leading-8" data-i18n="project_landmark_4_desc">
+              งานผลิต GRC ตามแบบเฉพาะ สำหรับรายละเอียดตกแต่งที่ต้องการความประณีต น้ำหนักเบา และสามารถติดตั้งเข้ากับพื้นที่จริงได้อย่างเหมาะสม
+            </p>
+          </div>
+
+        <div class="mb-8 space-y-3">
+
+  <!-- แถวบน 2 รูป -->
+  <div class="grid grid-cols-2 gap-3">
+    <button class="image-preview h-[173px] rounded-[16px] overflow-hidden">
+      <img src="assets/gg.jpg" class="w-full h-full object-cover" alt="">
+    </button>
+
+    <button class="image-preview h-[173px] rounded-[16px] overflow-hidden">
+      <img src="assets/yy.jpg" class="w-full h-full object-cover" alt="">
+    </button>
+  </div>
+
+  <!-- แถวล่าง 2 รูป -->
+  <div class="grid grid-cols-2 gap-3">
+    <button class="image-preview h-[170px] rounded-[16px] overflow-hidden">
+      <img src="assets/yus.jpg" class="w-full h-full object-cover" alt="">
+    </button>
+
+    <button class="image-preview h-[170px] rounded-[16px] overflow-hidden">
+      <img src="assets/sdf.jpg" class="w-full h-full object-cover" alt="">
+    </button>
+  </div>
+
+</div>
+          <h3 class="text-center font-black text-[#B88A2E] mt-[-9px] mb-5" data-i18n="project_highlight_title">
+            จุดเด่นของงาน
+          </h3>
+
+          <div class="space-y-3 text-[#172033] leading-8 mb-8 text-left max-w-[420px] ml-[2px] mt-[40px]">
+             <p data-i18n="project_landmark_4_point1">เสา ฐานเสา และหัวเสาตกแต่ง</p>
+             <p data-i18n="project_landmark_4_point2">กรอบอาคาร บัว และคิ้วตามแบบ</p>
+             <p data-i18n="project_landmark_4_point3">ชิ้นงานสั่งผลิตเฉพาะโครงการ</p>
+          </div>
+
+          <!-- <div class="text-center">
+            <a href="#contact" class="btn-outline nav-go" data-target="contact" data-i18n="see_more">
+              ดูรูปเพิ่มเติม
+            </a>
+          </div>  -->
+        </article>
+
+
+      </div>
+
+      <!-- BOTTOM BUTTONS -->
+      <div class="flex flex-wrap justify-center gap-6 mt-12 reveal">
+        <a href="M340i.html#contact" class="btn-primary" data-i18n="btn_quote">
+          ขอใบเสนอราคา
+        </a>
+
+        <a href="M340i.html#works" class="btn-outline" data-i18n="btn_back">
+          กลับไปหน้าผลงาน
+        </a>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+  <!-- LIGHTBOX -->
+  <div id="imageLightbox" class="fixed inset-0 z-[99999] hidden items-center justify-center p-6 bg-black/45 backdrop-blur-[14px]">
+    <button type="button" id="lightboxClose" class="fixed top-6 right-6 bg-white text-[#0F2A44] font-black rounded-full px-5 py-3 shadow-xl">
+      ปิด
+    </button>
+
+    <img id="lightboxImg"
+         src=""
+         alt=""
+         class="max-w-[92vw] max-h-[86vh] object-contain rounded-[26px] shadow-2xl scale-95 opacity-0 transition duration-300">
+  </div>
+
+    <!-- FOOTER -->
+ <div class="border-t border-white/10 bg-[#071A2F]">
+  <div class="container-x py-8 grid grid-cols-1 md:grid-cols-5 gap-10 text-[#FAF7EF]">
+
+    <div>
+      <img src="assets/LOGO-removebg-preview.png" alt="LUAD LAI POON" class="h-32 mb-4 opacity-90">
+      <p class="text-sm text-[#FAF7EF]/70">
+        GRC / GFRC Specialist
+      </p>
+    </div>
+
+    <div class="justify-self-center">
+      <h4 class="text-base font-bold text-[#D6B77A] mb-3 mt-4" data-i18n="footer_contact_title">ติดต่อเรา</h4>
+      <p class="text-base text-[#FAF7EF]/70 leading-7" data-i18n="footer_address">
+        เลขที่ 2 ซอยกาญจนาภิเษก 13<br>
+        ถนนกาญจนาภิเษก<br>
+        แขวงสะพานสูง เขตสะพานสูง<br>
+        กรุงเทพมหานคร 10240
+      </p>
+    </div>
+
+    <div class="relative left-24">
+      <h4 class="text-base font-bold text-[#D6B77A] mb-3 mt-4"data-i18n="footer_contact_channel">ช่องทางติดต่อ</h4>
+      <p class="text-base text-[#FAF7EF]/70 leading-7"data-i18n="footer_channels">
+        โทร: 063-837-0555<br>
+        โทร: 097-184-7685<br>
+        Email: Luadlaipoon_2514@hotmail.com<br>
+        LINE: @LuadLaiPoon
+      </p>
+    </div>
+
+   <div class="justify-self-end">
+      <h4 class="text-base font-bold text-[#D6B77A] mb-3 mt-4" data-i18n="footer_hours_title">เวลาทำการ</h4>
+      <p class="text-base text-[#FAF7EF]/70 leading-7" data-i18n="footer_hours">
+        จันทร์ - เสาร์<br>
+        09:00 - 17:00 น.
+      </p>
+    </div>
+
+
+<div class="relative left-10">
+    <div>
+        <h4 class="text-base font-bold text-[#D6B77A] mb-3 text-center mt-4  relative -right-32 " data-i18n="footer_follow">
+            ติดตามเรา
+        </h4>
+        
+
+        <div class=" w-[500px] overflow-hidden rounded-2xl  shadow-lg">
+            <div class="fb-page"
+                 data-href="https://www.facebook.com/200593597058997"
+                 data-tabs="timeline"
+                 data-width="500"
+                 data-height="155"
+                 data-small-header="false"
+                 data-adapt-container-width="false"
+                 data-hide-cover="false"
+                 data-show-facepile="false">
+            </div>
+        </div>
+    </div>
+</div>
+
+  </div>
+
+
+
+  <div class="border-t border-white/10">
+    <div class="container-x py-4 flex flex-col md:flex-row justify-between gap-2 text-xs text-[#FAF7EF]/45">
+      <p>© 2026 LUAD LAI POON. All rights reserved.</p>
+      <p>Architectural GRC / GFRC Decorative Works</p>
+    </div>
+  </div>
+</div>
+
+  <script>
+    /* reveal */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("show");
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal, .reveal-left, .reveal-right").forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    /* progress */
+    function updateScroll() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      document.getElementById("scrollProgress").style.width = progress + "%";
+    }
+
+    window.addEventListener("scroll", updateScroll);
+    updateScroll();
+
+    /* lightbox */
+    const imageLightbox = document.getElementById("imageLightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    document.querySelectorAll(".image-preview").forEach(btn => {
+      btn.addEventListener("click", function() {
+        const img = this.querySelector("img");
+        if (!img) return;
+
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt || "";
+
+        imageLightbox.classList.remove("hidden");
+        imageLightbox.classList.add("flex");
+        document.body.style.overflow = "hidden";
+
+        setTimeout(() => {
+          lightboxImg.classList.remove("scale-95", "opacity-0");
+          lightboxImg.classList.add("scale-100", "opacity-100");
+        }, 20);
+      });
+    });
+
+    function closeLightbox() {
+      lightboxImg.classList.add("scale-95", "opacity-0");
+      lightboxImg.classList.remove("scale-100", "opacity-100");
+
+      setTimeout(() => {
+        imageLightbox.classList.add("hidden");
+        imageLightbox.classList.remove("flex");
+        lightboxImg.src = "";
+        document.body.style.overflow = "";
+      }, 180);
+    }
+
+    lightboxClose.addEventListener("click", closeLightbox);
+
+    imageLightbox.addEventListener("click", function(e) {
+      if (e.target === imageLightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    /* language */
+    const translations = {
+      th: {
+        nav_home: "หน้าแรก",
+        nav_grc: "GRC คืออะไร",
+        nav_features: "คุณสมบัติ",
+        nav_process: "ขั้นตอน",
+        nav_works: "ผลงาน",
+        nav_contact: "ติดต่อ",
+        nav_open:"จันทร์ - เสาร์<br> 09:00 - 17:00 น",
+        quote_btn: "ขอใบเสนอราคา",
+
+
+        project_mall_title: "ตัวอย่างผลงานแลนด์มาร์คและสถานที่ท่องเที่ยว",
+        project_mall_desc: "ตัวอย่างผลงานแลนด์มาร์คและสถานที่ท่องเที่ยวที่ใช้ GRC 4 รูปแบบที่ออกแบบแตกต่างกัน และทั้งหมดเป็นงานชิ้นเดียว โดยเน้นที่ความแข็งแรง ความประณีต และความเหมาะสมกับการใช้งานจริง",
+
+       project_landmark_1_title: "ซุ้มประตูเฉลิมพระเกียรติ ๗๒ พรรษาฯ",
+       project_landmark_1_desc: "ซุ้มประตูเฉลิมพระเกียรติ ๗๒ พรรษาฯ ที่ใช้วัสดุเป็น GRC ทั้งหมดทั้งหัวและท้าย",
+       project_landmark_1_point1: "น้ำหนักเบากว่าวัสดุทั่วไป",
+       project_landmark_1_point2: "รายละเอียดคมชัด สวยงามตามแบบ",
+       project_landmark_1_point3: "ทนต่อสภาพอากาศ ใช้งานได้ระยะยาว",
+       project_landmark_2_title: "Tiffany Show Pattaya",
+       project_landmark_2_desc: "งาน GRC สำหรับยกระดับภาพลักษณ์อาคาร ด้วยองค์ประกอบตกแต่งภายนอกที่ช่วยเพิ่มมิติ ความหรูหรา",
+       project_landmark_2_point1: "บัวรอบอาคารและผิวตกแต่ง",
+       project_landmark_2_point2: "เสาและกรอบช่องเปิดสไตล์คลาสสิก",
+       project_landmark_2_point3: "รายละเอียดตกแต่งบริเวณ façade",
+       project_landmark_3_title: "Siam Amazing Park",
+       project_landmark_3_desc: "สำหรับอาคารเชิงพาณิชย์และพื้นที่โครงการขนาดใหญ่ เน้นความต่อเนื่องของลวดลายและความสอดคล้องกับภาพรวมสถาปัตยกรรม",
+       project_landmark_3_point1: "ผนังและกรอบช่องเปิดภายนอก",
+       project_landmark_3_point2: "แนวบัวและคิ้วตกแต่งอาคาร",
+       project_landmark_3_point3: "ชิ้นงาน façade ตามรูปแบบโครงการ",
+       project_landmark_4_title: "Phothalai Bangkok",
+       project_landmark_4_desc: "งานผลิต GRC ตามแบบเฉพาะ สำหรับรายละเอียดตกแต่งที่ต้องการความประณีต น้ำหนักเบา และสามารถติดตั้งเข้ากับพื้นที่จริงได้อย่างเหมาะสม",
+       project_landmark_4_point1: "เสา ฐานเสา และหัวเสาตกแต่ง",
+       project_landmark_4_point2: "กรอบอาคาร บัว และคิ้วตามแบบ",
+       project_landmark_4_point3: "ชิ้นงานสั่งผลิตเฉพาะโครงการ",
+       project_highlight_title: "จุดเด่นของงาน",
+
+        btn_quote: "ขอใบเสนอราคา",
+        btn_back: "กลับไปดูผลงาน",
+
+        footer_contact_title: "ติดต่อเรา",
+        footer_address: "เลขที่ 2 ซอยกาญจนาภิเษก 13<br>ถนนกาญจนาภิเษก<br>แขวงสะพานสูง เขตสะพานสูง<br>กรุงเทพมหานคร 10240",
+        footer_contact_channel: "ช่องทางติดต่อ",
+        footer_channels: "โทร: 063-837-0555<br>โทร: 097-184-7685<br>Email: luadlaipoon_2514@hotmail.com<br>LINE: @LuadLaiPoon",
+        footer_hours_title: "เวลาทำการ",
+        footer_hours: "จันทร์ - เสาร์<br>09:00 - 17:00 น.",
+        footer_follow:"ติดตามเรา"
+      },
+
+      en: {
+        nav_home: "Home",
+        nav_grc: "What is GRC",
+        nav_features: "Features",
+        nav_process: "Process",
+        nav_works: "Works",
+        nav_contact: "Contact",
+        nav_open: "Mon - Sat<br>09:00 - 17:00",
+        quote_btn: "Request Quote",
+
+        project_mall_title: "Landmark and Tourist Attraction Projects",
+
+       project_mall_desc: "Examples of landmark and tourist attraction projects using 4 different GRC design approaches. Each project was produced as a complete custom work, focusing on strength, refined details, and suitability for real use.",
+
+        project_landmark_1_title: "72nd Anniversary Celebration Arch",
+        project_landmark_1_desc: "The 72nd Anniversary Celebration Arch, fully made with GRC for both the front and rear sections.",
+        project_landmark_1_point1: "Lighter than conventional materials",
+        project_landmark_1_point2: "Sharp details with refined craftsmanship",
+        project_landmark_1_point3: "Weather-resistant and suitable for long-term use",
+
+        project_landmark_2_title: "Tiffany Show Pattaya",
+        project_landmark_2_desc: "GRC work designed to enhance the buildings appearance with exterior decorative elements that add depth and elegance.",
+        project_landmark_2_point1: "Exterior mouldings and decorative surfaces",
+        project_landmark_2_point2: "Classic-style columns and opening frames",
+        project_landmark_2_point3: "Decorative façade details",
+
+        project_landmark_3_title: "Siam Amazing Park",
+        project_landmark_3_desc: "For commercial buildings and large-scale projects, focusing on continuous patterns and harmony with the overall architectural design.",
+        project_landmark_3_point1: "Exterior walls and opening frames",
+        project_landmark_3_point2: "Decorative mouldings and trims",
+        project_landmark_3_point3: "Custom façade elements for the project",
+
+        project_landmark_4_title: "Phothalai Bangkok",
+        project_landmark_4_desc: "Custom-made GRC work for refined decorative details that require lightweight materials and proper installation on site.",
+        project_landmark_4_point1: "Columns, column bases, and capitals",
+        project_landmark_4_point2: "Building frames, mouldings, and trims",
+        project_landmark_4_point3: "Project-specific custom-made elements",
+        project_highlight_title: "Project Highlights",
+
+        btn_quote: "Request Quote",
+        btn_back: "Back to Works",
+
+        footer_contact_title: "Contact Us",
+        footer_address: "No. 2, Soi Kanchanaphisek 13<br>Kanchanaphisek Road<br>Saphan Sung Subdistrict, Saphan Sung District<br>Bangkok 10240",
+        footer_contact_channel: "Contact Channels",
+        footer_channels: "Tel: 063-837-0555<br>Tel: 097-184-7685<br>Email: luadlaipoon_2514@hotmail.com<br>LINE: @LuadLaiPoon",
+        footer_hours_title: "Business Hours",
+        footer_hours: "Monday - Saturday<br>09:00 - 17:00",
+        footer_follow:"Follow us"
+      }
+    };
+
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      localStorage.setItem("siteLang", lang);
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (translations[lang] && translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+
+    setLanguage(localStorage.getItem("siteLang") || "th");
+  </script>
+
+  <script async defer crossorigin="anonymous"
+src="https://connect.facebook.net/th_TH/sdk.js#xfbml=1&version=v23.0">
+</script>
+
+</body>
+</html>
